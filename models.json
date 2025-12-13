@@ -20,6 +20,16 @@
     "featured": false
   },
   {
+    "name": "Qwen2.5-0.5B",
+    "description": "The smallest model in the Qwen2.5 series, perfect for ultra-lightweight deployments. Supports 29+ languages and offers excellent performance per parameter, ideal for mobile apps and embedded systems with extreme resource constraints.",
+    "link": "https://huggingface.co/Qwen/Qwen2.5-0.5B",
+    "creator": "Alibaba Cloud",
+    "parameters": "0.5B",
+    "ram": "1 GB (BF16), 600 MB (INT8), 400 MB (INT4)",
+    "diskSpace": "1 GB",
+    "featured": false
+  },
+  {
     "name": "Qwen2.5-1.5B",
     "description": "A multilingual open-source model supporting 29+ languages with strong performance in language understanding and generation. Ideal for international applications, multilingual content creation, and cross-language communication tools.",
     "link": "https://huggingface.co/Qwen/Qwen2.5-1.5B",
@@ -37,6 +47,16 @@
     "parameters": "3B",
     "ram": "6 GB (BF16), 3.5 GB (INT8), 2.5 GB (INT4)",
     "diskSpace": "4 GB",
+    "featured": false
+  },
+  {
+    "name": "Qwen2.5-7B",
+    "description": "A powerful multilingual model from the Qwen2.5 series offering enhanced performance for complex tasks. Supports 29+ languages with extended context capabilities, ideal for advanced applications requiring strong reasoning and multilingual support.",
+    "link": "https://huggingface.co/Qwen/Qwen2.5-7B",
+    "creator": "Alibaba Cloud",
+    "parameters": "7B",
+    "ram": "14 GB (BF16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB",
     "featured": false
   },
   {
@@ -58,6 +78,46 @@
     "ram": "8 GB (minimum), 16 GB (recommended), 4 GB (4-bit quantized)",
     "diskSpace": "7.6 GB (FP16), 1.8 GB (4-bit quantized)",
     "featured": true
+  },
+  {
+    "name": "Phi-3 Small",
+    "description": "A 7B parameter model from Microsoft's Phi-3 series that competes with larger models like Mistral 7B and LLaMA 3 8B. Trained on 4.8 trillion tokens, offering strong performance for applications requiring more capability than the Mini variant.",
+    "link": "https://huggingface.co/microsoft/Phi-3-small-128k-instruct",
+    "creator": "Microsoft",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (4-bit quantized)",
+    "featured": false
+  },
+  {
+    "name": "Phi-3 Medium",
+    "description": "A 14B parameter model that competes with much larger models like Mixtral 8x22B and LLaMA 3 70B. Offers exceptional performance for complex reasoning tasks while remaining more efficient than traditional large models.",
+    "link": "https://huggingface.co/microsoft/Phi-3-medium-128k-instruct",
+    "creator": "Microsoft",
+    "parameters": "14B",
+    "ram": "28 GB (FP16), 14 GB (INT8), 9 GB (INT4)",
+    "diskSpace": "28 GB (FP16), 9 GB (4-bit quantized)",
+    "featured": false
+  },
+  {
+    "name": "LLaMA 3.2-1B",
+    "description": "Meta's smallest LLaMA 3.2 model, designed for maximum efficiency. Perfect for edge devices, mobile applications, and scenarios where minimal resource usage is critical while maintaining reasonable performance.",
+    "link": "https://huggingface.co/meta-llama/Llama-3.2-1B",
+    "creator": "Meta AI",
+    "parameters": "1B",
+    "ram": "2.5 GB (BF16/FP16), 1.25 GB (FP8), 0.75 GB (INT4)",
+    "diskSpace": "2.5 GB (BF16/FP16), 0.75 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "LLaMA 3.2-3B",
+    "description": "A balanced 3B parameter model from Meta's LLaMA 3.2 series. Offers improved performance over the 1B variant while remaining efficient, suitable for applications requiring better language understanding and generation capabilities.",
+    "link": "https://huggingface.co/meta-llama/Llama-3.2-3B",
+    "creator": "Meta AI",
+    "parameters": "3B",
+    "ram": "6.5 GB (BF16/FP16), 3.2 GB (FP8), 1.75 GB (INT4)",
+    "diskSpace": "6.5 GB (BF16/FP16), 1.75 GB (INT4)",
+    "featured": false
   },
   {
     "name": "Gemma 7B",
@@ -97,6 +157,706 @@
     "parameters": "7B",
     "ram": "12.86 GB (FP16/BF16), 14 GB (recommended)",
     "diskSpace": "12.86 GB",
+    "featured": false
+  },
+  {
+    "name": "Falcon3-1B-Base",
+    "description": "A 1B parameter model from TII's Falcon3 series, supporting English, French, Spanish, and Portuguese. Pruned and trained using knowledge distillation from larger Falcon models, making it efficient for multilingual applications.",
+    "link": "https://huggingface.co/tiiuae/Falcon3-1B-Base",
+    "creator": "Technology Innovation Institute (TII)",
+    "parameters": "1B",
+    "ram": "2 GB (FP16), 1 GB (INT8), 600 MB (INT4)",
+    "diskSpace": "2 GB (FP16), 600 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Falcon3-1B-Instruct",
+    "description": "An instruction-tuned variant of the 1B Falcon3 model, achieving strong results in reasoning, language understanding, instruction following, code, and mathematics. Supports up to 8K token context length.",
+    "link": "https://huggingface.co/tiiuae/Falcon3-1B-Instruct",
+    "creator": "Technology Innovation Institute (TII)",
+    "parameters": "1B",
+    "ram": "2 GB (FP16), 1 GB (INT8), 600 MB (INT4)",
+    "diskSpace": "2 GB (FP16), 600 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Falcon3-3B-Base",
+    "description": "A 3B parameter model from the Falcon3 series, available in standard and 1.58-bit quantized versions. Offers enhanced performance over the 1B variant while maintaining efficiency through advanced quantization techniques.",
+    "link": "https://huggingface.co/tiiuae/Falcon3-3B-Base",
+    "creator": "Technology Innovation Institute (TII)",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (1.58-bit quantized)",
+    "diskSpace": "6 GB (FP16), 2 GB (1.58-bit quantized)",
+    "featured": false
+  },
+  {
+    "name": "Yi-1.5-6B",
+    "description": "A bilingual language model from 01.AI, continuously pre-trained on 500 billion tokens. Supports up to 32K token context length, excelling in coding, mathematics, reasoning, and instruction-following tasks.",
+    "link": "https://huggingface.co/01-ai/Yi-1.5-6B",
+    "creator": "01.AI",
+    "parameters": "6B",
+    "ram": "12 GB (FP16), 6 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "12 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Yi-1.5-9B",
+    "description": "A larger variant of the Yi-1.5 series with 9B parameters, offering improved performance across various benchmarks. Supports up to 32K token context length, ideal for complex reasoning and multilingual applications.",
+    "link": "https://huggingface.co/01-ai/Yi-1.5-9B",
+    "creator": "01.AI",
+    "parameters": "9B",
+    "ram": "18 GB (FP16), 9 GB (INT8), 5.5 GB (INT4)",
+    "diskSpace": "18 GB (FP16), 5.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Yi-Coder-1.5B",
+    "description": "A lightweight code-focused model supporting 52 programming languages. Pre-trained on 2.4 trillion high-quality tokens, designed for efficient code generation and editing tasks on resource-constrained devices.",
+    "link": "https://huggingface.co/01-ai/Yi-Coder-1.5B",
+    "creator": "01.AI",
+    "parameters": "1.5B",
+    "ram": "3 GB (FP16), 1.8 GB (INT8), 1.2 GB (INT4)",
+    "diskSpace": "3 GB (FP16), 1.2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Yi-Coder-9B",
+    "description": "A powerful code-focused model with a 128K token context window, ideal for handling complex, project-level code tasks. Supports 52 programming languages and offers advanced code generation and comprehension capabilities.",
+    "link": "https://huggingface.co/01-ai/Yi-Coder-9B",
+    "creator": "01.AI",
+    "parameters": "9B",
+    "ram": "18 GB (FP16), 9 GB (INT8), 5.5 GB (INT4)",
+    "diskSpace": "18 GB (FP16), 5.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "StableLM 2 1.6B",
+    "description": "A 1.6B parameter model from Stability AI, trained on 2 trillion tokens of diverse multilingual and code datasets. Available in multiple quantization levels, making it flexible for various hardware configurations.",
+    "link": "https://huggingface.co/stabilityai/stablelm-2-1_6b",
+    "creator": "Stability AI",
+    "parameters": "1.6B",
+    "ram": "3.3 GB (FP16), 1.7 GB (INT8), 1 GB (INT4)",
+    "diskSpace": "3.3 GB (FP16), 694 MB (Q2_K), 1 GB (Q4_K_M)",
+    "featured": false
+  },
+  {
+    "name": "StableLM 2 3B",
+    "description": "A larger 3B parameter model from Stability AI's StableLM 2 series. Offers enhanced performance for applications requiring stronger language understanding while maintaining reasonable resource requirements.",
+    "link": "https://huggingface.co/stabilityai/stablelm-2-3b",
+    "creator": "Stability AI",
+    "parameters": "3B",
+    "ram": "5.4 GB (FP16), 2.7 GB (INT8), 1.8 GB (INT4)",
+    "diskSpace": "5.2 GB (FP16), 1.8 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Pythia-410M",
+    "description": "A 410 million parameter model from EleutherAI's Pythia suite, designed for interpretability research. Trained on The Pile dataset, perfect for educational purposes and understanding model behavior.",
+    "link": "https://huggingface.co/EleutherAI/pythia-410m",
+    "creator": "EleutherAI",
+    "parameters": "410M",
+    "ram": "850 MB (FP16), 450 MB (INT8), 250 MB (INT4)",
+    "diskSpace": "850 MB (FP16), 250 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Pythia-1B",
+    "description": "A 1 billion parameter model from EleutherAI's Pythia suite, trained on The Pile dataset. Designed for research and educational purposes, offering a good balance between size and performance.",
+    "link": "https://huggingface.co/EleutherAI/pythia-1b",
+    "creator": "EleutherAI",
+    "parameters": "1B",
+    "ram": "2 GB (FP16), 1 GB (INT8), 600 MB (INT4)",
+    "diskSpace": "2 GB (FP16), 600 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Pythia-1.4B",
+    "description": "A 1.4 billion parameter model from EleutherAI's Pythia suite. Trained on The Pile dataset without deduplication, making it useful for research into model training and interpretability.",
+    "link": "https://huggingface.co/EleutherAI/pythia-1.4b-v0",
+    "creator": "EleutherAI",
+    "parameters": "1.4B",
+    "ram": "2.8 GB (FP16), 1.4 GB (INT8), 800 MB (INT4)",
+    "diskSpace": "2.8 GB (FP16), 800 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "GPT-J 6B",
+    "description": "A 6 billion parameter autoregressive language model from EleutherAI, trained on The Pile dataset. At the time of release, it was the largest open-source GPT-3-style model, offering strong text generation capabilities.",
+    "link": "https://huggingface.co/EleutherAI/gpt-j-6b",
+    "creator": "EleutherAI",
+    "parameters": "6B",
+    "ram": "12 GB (FP16), 6 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "12 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Cerebras-GPT-111M",
+    "description": "The smallest model in Cerebras Systems' GPT series, with 111 million parameters. Trained on The Pile dataset following Chinchilla scaling laws, perfect for ultra-lightweight deployments and educational purposes.",
+    "link": "https://huggingface.co/cerebras/Cerebras-GPT-111M",
+    "creator": "Cerebras Systems",
+    "parameters": "111M",
+    "ram": "250 MB (FP16), 130 MB (INT8), 70 MB (INT4)",
+    "diskSpace": "250 MB (FP16), 70 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Cerebras-GPT-256M",
+    "description": "A 256 million parameter model from Cerebras Systems, trained on The Pile dataset. Offers a good entry point for developers exploring language models with minimal resource requirements.",
+    "link": "https://huggingface.co/cerebras/Cerebras-GPT-256M",
+    "creator": "Cerebras Systems",
+    "parameters": "256M",
+    "ram": "550 MB (FP16), 280 MB (INT8), 150 MB (INT4)",
+    "diskSpace": "550 MB (FP16), 150 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Cerebras-GPT-590M",
+    "description": "A 590 million parameter model from Cerebras Systems' GPT series. Trained on The Pile dataset using efficient pre-training methods, suitable for applications requiring more capability than smaller variants.",
+    "link": "https://huggingface.co/cerebras/Cerebras-GPT-590M",
+    "creator": "Cerebras Systems",
+    "parameters": "590M",
+    "ram": "1.2 GB (FP16), 600 MB (INT8), 350 MB (INT4)",
+    "diskSpace": "1.2 GB (FP16), 350 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Cerebras-GPT-1.3B",
+    "description": "A 1.3 billion parameter model from Cerebras Systems, trained on The Pile dataset following Chinchilla scaling laws. Offers improved performance over smaller variants while remaining efficient.",
+    "link": "https://huggingface.co/cerebras/Cerebras-GPT-1.3B",
+    "creator": "Cerebras Systems",
+    "parameters": "1.3B",
+    "ram": "2.6 GB (FP16), 1.3 GB (INT8), 750 MB (INT4)",
+    "diskSpace": "2.6 GB (FP16), 750 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Cerebras-GPT-2.7B",
+    "description": "A 2.7 billion parameter model from Cerebras Systems' GPT series. Trained on The Pile dataset using efficient pre-training methods, suitable for applications requiring stronger language understanding.",
+    "link": "https://huggingface.co/cerebras/Cerebras-GPT-2.7B",
+    "creator": "Cerebras Systems",
+    "parameters": "2.7B",
+    "ram": "5.4 GB (FP16), 2.7 GB (INT8), 1.6 GB (INT4)",
+    "diskSpace": "5.4 GB (FP16), 1.6 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Cerebras-GPT-6.7B",
+    "description": "A 6.7 billion parameter model from Cerebras Systems, trained on The Pile dataset. Offers strong performance for various natural language processing tasks while maintaining reasonable resource requirements.",
+    "link": "https://huggingface.co/cerebras/Cerebras-GPT-6.7B",
+    "creator": "Cerebras Systems",
+    "parameters": "6.7B",
+    "ram": "13.4 GB (FP16), 6.7 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "13.4 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "RedPajama-INCITE-3B",
+    "description": "A 3 billion parameter model from Together AI's RedPajama-INCITE family. Available in Base, Instruct, and Chat variants, designed for efficient performance with support for int8 quantization on 6GB memory devices.",
+    "link": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Instruct-3B-v1",
+    "creator": "Together AI",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (INT4)",
+    "diskSpace": "6 GB (FP16), 2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "RedPajama-INCITE-7B",
+    "description": "A 7 billion parameter model from Together AI's RedPajama-INCITE family. Available in Base, Instruct, and Chat variants, fine-tuned on OASST1 and Dolly2 datasets for enhanced conversational abilities.",
+    "link": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Instruct-7B-v0.1",
+    "creator": "Together AI",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "MobileLLaMA-1.4B",
+    "description": "A compact 1.4B parameter model designed specifically for mobile and edge devices. Trained on 1.3 trillion tokens from RedPajama v1, offering performance comparable to larger models while maintaining efficiency for resource-constrained environments.",
+    "link": "https://huggingface.co/andrijdavid/MobileLLaMA-1.4B-Base-GGUF",
+    "creator": "MobileLLaMA Team",
+    "parameters": "1.4B",
+    "ram": "2.8 GB (FP16), 1.4 GB (INT8), 800 MB (INT4)",
+    "diskSpace": "2.8 GB (FP16), 800 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OpenELM-270M",
+    "description": "Apple's smallest OpenELM model with 270 million parameters, designed for efficient on-device processing. Uses layer-wise scaling strategy for optimal parameter allocation, trained on 1.8 trillion tokens. Perfect for smartphones and laptops requiring on-device AI.",
+    "link": "https://huggingface.co/apple/OpenELM-270M",
+    "creator": "Apple",
+    "parameters": "270M",
+    "ram": "550 MB (FP16), 280 MB (INT8), 150 MB (INT4)",
+    "diskSpace": "550 MB (FP16), 150 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OpenELM-450M",
+    "description": "A 450 million parameter model from Apple's OpenELM series, optimized for on-device AI processing. Features layer-wise scaling for efficient parameter allocation, ideal for mobile devices and laptops requiring local AI capabilities.",
+    "link": "https://huggingface.co/apple/OpenELM-450M",
+    "creator": "Apple",
+    "parameters": "450M",
+    "ram": "900 MB (FP16), 450 MB (INT8), 250 MB (INT4)",
+    "diskSpace": "900 MB (FP16), 250 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OpenELM-1.1B",
+    "description": "Apple's largest OpenELM model with 1.1 billion parameters, designed for on-device processing. Trained on 1.8 trillion tokens with layer-wise scaling, offering enhanced performance while maintaining efficiency for smartphones and laptops.",
+    "link": "https://huggingface.co/apple/OpenELM-1.1B",
+    "creator": "Apple",
+    "parameters": "1.1B",
+    "ram": "2.2 GB (FP16), 1.1 GB (INT8), 600 MB (INT4)",
+    "diskSpace": "2.2 GB (FP16), 600 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "StarCoder2-3B",
+    "description": "A 3B parameter code generation model from BigCode, trained on 17 programming languages from The Stack v2. Features Grouped Query Attention and 16K token context window, perfect for code completion and understanding tasks.",
+    "link": "https://huggingface.co/bigcode/starcoder2-3b",
+    "creator": "BigCode",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (INT4)",
+    "diskSpace": "6 GB (FP16), 2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "StarCoder2-7B",
+    "description": "A 7B parameter code generation model from BigCode, trained on 17 programming languages covering over 3.5 trillion tokens. Features Grouped Query Attention and Fill-in-the-Middle training, ideal for advanced code generation tasks.",
+    "link": "https://huggingface.co/bigcode/starcoder2-7b",
+    "creator": "BigCode",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "DeepSeek Coder 1.3B",
+    "description": "A lightweight code-focused model from DeepSeek AI, trained on 2 trillion tokens (87% code, 13% natural language). Supports 16K token context window, perfect for code completion and infilling tasks on resource-constrained devices.",
+    "link": "https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base",
+    "creator": "DeepSeek AI",
+    "parameters": "1.3B",
+    "ram": "2.6 GB (FP16), 1.3 GB (INT8), 750 MB (INT4)",
+    "diskSpace": "2.6 GB (FP16), 750 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "DeepSeek Coder 6.7B",
+    "description": "A powerful 6.7B parameter code model from DeepSeek AI, trained on 2 trillion tokens. Supports 16K token context for project-level code understanding and generation, ideal for complex coding tasks requiring enhanced capabilities.",
+    "link": "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct",
+    "creator": "DeepSeek AI",
+    "parameters": "6.7B",
+    "ram": "13.4 GB (FP16), 6.7 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "13.4 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "CodeLlama-7B",
+    "description": "Meta's 7B parameter code generation model built on Llama 2 architecture. Supports code completion, infilling, and long context up to 100K tokens. Available in base, Python-specialized, and instruction-tuned variants for various coding tasks.",
+    "link": "https://huggingface.co/codellama/CodeLlama-7b-hf",
+    "creator": "Meta AI",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "CodeLlama-13B",
+    "description": "A 13B parameter code generation model from Meta, offering enhanced performance for complex code generation and understanding. Supports code infilling and long context handling, ideal for demanding coding applications.",
+    "link": "https://huggingface.co/meta-llama/CodeLlama-13b-hf",
+    "creator": "Meta AI",
+    "parameters": "13B",
+    "ram": "26 GB (FP16), 13 GB (INT8), 8 GB (INT4)",
+    "diskSpace": "26 GB (FP16), 8 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "TinyStories-33M",
+    "description": "A 33 million parameter model trained on the TinyStories dataset to generate coherent children's stories. Demonstrates that small models can produce fluent, consistent narratives with near-perfect grammar, perfect for educational applications and storytelling tools.",
+    "link": "https://huggingface.co/roneneldan/TinyStories-33M",
+    "creator": "Microsoft Research",
+    "parameters": "33M",
+    "ram": "70 MB (FP16), 35 MB (INT8), 20 MB (INT4)",
+    "diskSpace": "70 MB (FP16), 20 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Granite-3B-Code-Base",
+    "description": "IBM's 3B parameter code generation model trained on 4 trillion tokens from 116 programming languages. Designed for code generation, explanation, and fixing tasks, suitable for enterprise software development workflows.",
+    "link": "https://huggingface.co/ibm-granite/granite-3b-code-base",
+    "creator": "IBM",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (INT4)",
+    "diskSpace": "6 GB (FP16), 2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Granite-3B-Code-Instruct",
+    "description": "An instruction-tuned variant of IBM's Granite-3B model, fine-tuned for enhanced instruction-following, logical reasoning, and problem-solving. Available in 2K and 128K context variants for different use cases.",
+    "link": "https://huggingface.co/ibm-granite/granite-3b-code-instruct-2k",
+    "creator": "IBM",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (INT4)",
+    "diskSpace": "6 GB (FP16), 2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Refact-1.6B",
+    "description": "A 1.6B parameter code model from Small Magellanic Cloud AI, achieving 32% pass@1 on HumanEval. Supports code completion, refactoring, and chat across 20+ programming languages. Optimized for real-time IDE integration with 4K token context.",
+    "link": "https://huggingface.co/refactai/Refact-1_6B-fim",
+    "creator": "Small Magellanic Cloud AI",
+    "parameters": "1.6B",
+    "ram": "3.2 GB (FP16), 1.6 GB (INT8), 1 GB (INT4)",
+    "diskSpace": "3.2 GB (FP16), 1 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "WizardCoder-1B",
+    "description": "A 1B parameter code generation model from WizardLM Team, fine-tuned using Evol-Instruct method. Designed for environments with limited computational resources while maintaining robust code generation capabilities.",
+    "link": "https://huggingface.co/WizardLMTeam/WizardCoder-1B-V1.0",
+    "creator": "WizardLM Team",
+    "parameters": "1B",
+    "ram": "2 GB (FP16), 1 GB (INT8), 600 MB (INT4)",
+    "diskSpace": "2 GB (FP16), 600 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "WizardCoder-3B",
+    "description": "A 3B parameter code generation model from WizardLM Team, fine-tuned with Evol-Instruct. Offers enhanced code generation capabilities while remaining accessible for deployment on standard hardware configurations.",
+    "link": "https://huggingface.co/WizardLMTeam/WizardCoder-3B-V1.0",
+    "creator": "WizardLM Team",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (INT4)",
+    "diskSpace": "6 GB (FP16), 2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "BLOOM-560M",
+    "description": "A 560 million parameter multilingual model from BigScience, trained on 46 natural languages and 13 programming languages. Part of the BLOOM family, offering accessible multilingual NLP capabilities for diverse applications.",
+    "link": "https://huggingface.co/bigscience/bloom-560m",
+    "creator": "BigScience",
+    "parameters": "560M",
+    "ram": "1.1 GB (FP16), 560 MB (INT8), 300 MB (INT4)",
+    "diskSpace": "1.1 GB (FP16), 300 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "BLOOM-1B1",
+    "description": "A 1.1 billion parameter multilingual model from BigScience, supporting 46 natural languages and 13 programming languages. Trained on the ROOTS corpus, ideal for multilingual text generation and understanding tasks.",
+    "link": "https://huggingface.co/bigscience/bloom-1b1",
+    "creator": "BigScience",
+    "parameters": "1.1B",
+    "ram": "2.2 GB (FP16), 1.1 GB (INT8), 600 MB (INT4)",
+    "diskSpace": "2.2 GB (FP16), 600 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "BLOOM-1B7",
+    "description": "A 1.7 billion parameter multilingual model from BigScience, trained on diverse multilingual datasets. Supports 46 natural languages and 13 programming languages, suitable for multilingual applications requiring enhanced capabilities.",
+    "link": "https://huggingface.co/bigscience/bloom-1b7",
+    "creator": "BigScience",
+    "parameters": "1.7B",
+    "ram": "3.4 GB (FP16), 1.7 GB (INT8), 1 GB (INT4)",
+    "diskSpace": "3.4 GB (FP16), 1 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "BLOOM-3B",
+    "description": "A 3 billion parameter multilingual model from BigScience, offering enhanced performance for multilingual tasks. Trained on the ROOTS corpus covering 46 natural languages and 13 programming languages, ideal for complex multilingual applications.",
+    "link": "https://huggingface.co/bigscience/bloom-3b",
+    "creator": "BigScience",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (INT4)",
+    "diskSpace": "6 GB (FP16), 2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "BLOOM-7B1",
+    "description": "A 7.1 billion parameter multilingual model from BigScience, the largest in the smaller BLOOM series. Trained on 64 NVIDIA A100 GPUs, supporting 46 natural languages and 13 programming languages for advanced multilingual applications.",
+    "link": "https://huggingface.co/bigscience/bloom-7b1",
+    "creator": "BigScience",
+    "parameters": "7.1B",
+    "ram": "14.2 GB (FP16), 7.1 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14.2 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "MPT-1B",
+    "description": "A 1 billion parameter model from MosaicML's MPT family, designed as a foundational model for various applications. Features FlashAttention for efficiency and ALiBi for context length extrapolation.",
+    "link": "https://huggingface.co/mosaicml/mpt-1b",
+    "creator": "MosaicML",
+    "parameters": "1B",
+    "ram": "2 GB (FP16), 1 GB (INT8), 600 MB (INT4)",
+    "diskSpace": "2 GB (FP16), 600 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "MPT-3B",
+    "description": "A 3 billion parameter model from MosaicML's MPT series, offering a balance between performance and resource requirements. Features FlashAttention and ALiBi, suitable for various natural language processing tasks.",
+    "link": "https://huggingface.co/mosaicml/mpt-3b",
+    "creator": "MosaicML",
+    "parameters": "3B",
+    "ram": "6 GB (FP16), 3 GB (INT8), 2 GB (INT4)",
+    "diskSpace": "6 GB (FP16), 2 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "MPT-7B",
+    "description": "A 7 billion parameter model from MosaicML's MPT family, providing enhanced capabilities. Available in base, instruct, chat, and StoryWriter variants with up to 65K token context length for long-form content generation.",
+    "link": "https://huggingface.co/mosaicml/mpt-7b",
+    "creator": "MosaicML",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "XGen-7B-8K",
+    "description": "A 7 billion parameter model from Salesforce, trained on sequences up to 8,000 tokens. Designed to handle long sequences effectively, suitable for applications requiring extended context processing.",
+    "link": "https://huggingface.co/Salesforce/xgen-7b-8k-base",
+    "creator": "Salesforce",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "XGen-Small-4B",
+    "description": "A 4 billion parameter model from Salesforce's XGen-small series, supporting up to 128K token context length. Available in base and instruct variants, designed for long-context performance efficiently.",
+    "link": "https://huggingface.co/Salesforce/xgen-small-4B-base-r",
+    "creator": "Salesforce",
+    "parameters": "4B",
+    "ram": "8 GB (FP16), 4 GB (INT8), 2.5 GB (INT4)",
+    "diskSpace": "8 GB (FP16), 2.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OPT-125M",
+    "description": "Meta's smallest Open Pre-trained Transformer with 125 million parameters. Trained on 180 billion tokens, featuring 2048 token context window. Perfect for research and educational purposes with minimal resource requirements.",
+    "link": "https://huggingface.co/facebook/opt-125m",
+    "creator": "Meta AI",
+    "parameters": "125M",
+    "ram": "250 MB (FP16), 125 MB (INT8), 70 MB (INT4)",
+    "diskSpace": "250 MB (FP16), 70 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OPT-350M",
+    "description": "A 350 million parameter model from Meta's OPT series, trained on 180 billion tokens. Features 2048 token context window and decoder-only architecture, suitable for various NLP tasks with moderate resource requirements.",
+    "link": "https://huggingface.co/facebook/opt-350m",
+    "creator": "Meta AI",
+    "parameters": "350M",
+    "ram": "700 MB (FP16), 350 MB (INT8), 200 MB (INT4)",
+    "diskSpace": "700 MB (FP16), 200 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OPT-1.3B",
+    "description": "A 1.3 billion parameter model from Meta's OPT series, trained on 180 billion tokens. Features LayerNorm-first architecture and 2048 token context, ideal for research and development with efficient training methodology.",
+    "link": "https://huggingface.co/facebook/opt-1.3b",
+    "creator": "Meta AI",
+    "parameters": "1.3B",
+    "ram": "2.6 GB (FP16), 1.3 GB (INT8), 750 MB (INT4)",
+    "diskSpace": "2.6 GB (FP16), 750 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OPT-2.7B",
+    "description": "A 2.7 billion parameter model from Meta's OPT series, trained on 180 billion tokens. Offers enhanced performance over smaller OPT variants while maintaining efficiency, suitable for various NLP applications.",
+    "link": "https://huggingface.co/facebook/opt-2.7b",
+    "creator": "Meta AI",
+    "parameters": "2.7B",
+    "ram": "5.4 GB (FP16), 2.7 GB (INT8), 1.6 GB (INT4)",
+    "diskSpace": "5.4 GB (FP16), 1.6 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "OPT-6.7B",
+    "description": "A 6.7 billion parameter model from Meta's OPT series, the largest in the smaller OPT range. Trained on 180 billion tokens with efficient methodology, offering strong performance for research and development applications.",
+    "link": "https://huggingface.co/facebook/opt-6.7b",
+    "creator": "Meta AI",
+    "parameters": "6.7B",
+    "ram": "13.4 GB (FP16), 6.7 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "13.4 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "GPT-Neo-125M",
+    "description": "EleutherAI's 125 million parameter model, trained on The Pile dataset for 300 billion tokens. Designed to replicate GPT-3 architecture, perfect for educational purposes and understanding transformer-based language models.",
+    "link": "https://huggingface.co/EleutherAI/gpt-neo-125m",
+    "creator": "EleutherAI",
+    "parameters": "125M",
+    "ram": "250 MB (FP16), 125 MB (INT8), 70 MB (INT4)",
+    "diskSpace": "250 MB (FP16), 70 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "GPT-Neo-1.3B",
+    "description": "A 1.3 billion parameter model from EleutherAI's GPT-Neo series, trained on The Pile dataset for 380 billion tokens. Offers improved performance over the 125M variant while remaining accessible for standard hardware.",
+    "link": "https://huggingface.co/EleutherAI/gpt-neo-1.3B",
+    "creator": "EleutherAI",
+    "parameters": "1.3B",
+    "ram": "2.6 GB (FP16), 1.3 GB (INT8), 750 MB (INT4)",
+    "diskSpace": "2.6 GB (FP16), 750 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "GPT-Neo-2.7B",
+    "description": "A 2.7 billion parameter model from EleutherAI's GPT-Neo series, trained on The Pile dataset for 420 billion tokens. Offers enhanced text generation capabilities while maintaining open-source accessibility.",
+    "link": "https://huggingface.co/EleutherAI/gpt-neo-2.7B",
+    "creator": "EleutherAI",
+    "parameters": "2.7B",
+    "ram": "5.4 GB (FP16), 2.7 GB (INT8), 1.6 GB (INT4)",
+    "diskSpace": "5.4 GB (FP16), 1.6 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "T5-Small",
+    "description": "Google's smallest T5 model with 60 million parameters, framing all NLP tasks as text-to-text problems. Pre-trained on C4 dataset, suitable for translation, summarization, and question answering with minimal resources.",
+    "link": "https://huggingface.co/google/t5-v1_1-small",
+    "creator": "Google",
+    "parameters": "60M",
+    "ram": "120 MB (FP16), 60 MB (INT8), 35 MB (INT4)",
+    "diskSpace": "120 MB (FP16), 35 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "T5-Base",
+    "description": "A 220 million parameter T5 model from Google, pre-trained on the C4 dataset. Uses encoder-decoder architecture for unified text-to-text approach, ideal for various NLP tasks requiring moderate resources.",
+    "link": "https://huggingface.co/google/t5-v1_1-base",
+    "creator": "Google",
+    "parameters": "220M",
+    "ram": "440 MB (FP16), 220 MB (INT8), 130 MB (INT4)",
+    "diskSpace": "440 MB (FP16), 130 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "T5-Large",
+    "description": "A 770 million parameter T5 model from Google, offering enhanced performance for text-to-text tasks. Pre-trained on C4 dataset, suitable for applications requiring stronger language understanding and generation.",
+    "link": "https://huggingface.co/google/t5-v1_1-large",
+    "creator": "Google",
+    "parameters": "770M",
+    "ram": "1.5 GB (FP16), 770 MB (INT8), 450 MB (INT4)",
+    "diskSpace": "1.5 GB (FP16), 450 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "T5-3B",
+    "description": "A 2.8 billion parameter T5 model from Google, offering strong performance for text-to-text tasks. Pre-trained on C4 dataset with encoder-decoder architecture, ideal for complex NLP applications.",
+    "link": "https://huggingface.co/google/t5-v1_1-xl",
+    "creator": "Google",
+    "parameters": "2.8B",
+    "ram": "5.6 GB (FP16), 2.8 GB (INT8), 1.7 GB (INT4)",
+    "diskSpace": "5.6 GB (FP16), 1.7 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "DistilBERT",
+    "description": "A distilled version of BERT with 66 million parameters, designed to be smaller and faster while retaining 97% of BERT's performance. Perfect for applications requiring efficient transformer-based language understanding.",
+    "link": "https://huggingface.co/distilbert-base-uncased",
+    "creator": "Hugging Face",
+    "parameters": "66M",
+    "ram": "130 MB (FP16), 66 MB (INT8), 40 MB (INT4)",
+    "diskSpace": "130 MB (FP16), 40 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "BERT-Base",
+    "description": "Google's foundational BERT model with 110 million parameters, using bidirectional encoder architecture. Pre-trained on BookCorpus and Wikipedia, ideal for understanding tasks like question answering and sentiment analysis.",
+    "link": "https://huggingface.co/bert-base-uncased",
+    "creator": "Google",
+    "parameters": "110M",
+    "ram": "220 MB (FP16), 110 MB (INT8), 65 MB (INT4)",
+    "diskSpace": "220 MB (FP16), 65 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "RoBERTa-Base",
+    "description": "Meta's optimized BERT variant with 125 million parameters, trained on 160GB of data. Features improved training methodology over BERT, offering enhanced performance for various NLP understanding tasks.",
+    "link": "https://huggingface.co/roberta-base",
+    "creator": "Meta AI",
+    "parameters": "125M",
+    "ram": "250 MB (FP16), 125 MB (INT8), 75 MB (INT4)",
+    "diskSpace": "250 MB (FP16), 75 MB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "ChatGLM-6B",
+    "description": "A 6.2 billion parameter bilingual conversational model from Zhipu AI and Tsinghua University, supporting Chinese and English. Can be deployed on consumer GPUs with 6GB memory through quantization, ideal for conversational AI applications.",
+    "link": "https://huggingface.co/THUDM/chatglm-6b",
+    "creator": "Zhipu AI / Tsinghua University",
+    "parameters": "6.2B",
+    "ram": "12.4 GB (FP16), 6.2 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "12.4 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "ChatGLM2-6B",
+    "description": "An improved 6B parameter conversational model from Zhipu AI, achieving significant performance gains over ChatGLM-6B. Enhanced with better training strategies, ideal for bilingual Chinese-English conversational applications.",
+    "link": "https://huggingface.co/THUDM/chatglm2-6b",
+    "creator": "Zhipu AI / Tsinghua University",
+    "parameters": "6B",
+    "ram": "12 GB (FP16), 6 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "12 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "ChatGLM3-6B",
+    "description": "The third generation ChatGLM model with native function calling and code interpretation capabilities. Trained on diverse datasets with improved strategies, offering conversational quality comparable to LLaMA-2-13B-chat with lower computational requirements.",
+    "link": "https://huggingface.co/THUDM/chatglm3-6b",
+    "creator": "Zhipu AI / Tsinghua University",
+    "parameters": "6B",
+    "ram": "12 GB (FP16), 6 GB (INT8), 4 GB (INT4)",
+    "diskSpace": "12 GB (FP16), 4 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "Baichuan-7B",
+    "description": "A 7 billion parameter bilingual model from Baichuan Intelligence, supporting Chinese and English. Trained on 1.2 trillion tokens with 4096 context window, performing excellently on C-Eval and MMLU benchmarks.",
+    "link": "https://huggingface.co/baichuan-inc/Baichuan-7B",
+    "creator": "Baichuan Intelligence",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "InternLM-1.8B",
+    "description": "A 1.8 billion parameter model from Shanghai AI Lab, designed for various application scenarios. Available in supervised fine-tuned chat variants, offering efficient performance for conversational and general NLP tasks.",
+    "link": "https://huggingface.co/internlm/internlm2-chat-1_8b-sft",
+    "creator": "Shanghai AI Lab",
+    "parameters": "1.8B",
+    "ram": "3.6 GB (FP16), 1.8 GB (INT8), 1.1 GB (INT4)",
+    "diskSpace": "3.6 GB (FP16), 1.1 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "InternLM-7B",
+    "description": "A 7 billion parameter model from Shanghai AI Lab's InternLM series, offering enhanced capabilities. Supports ultra-long context up to 1 million tokens and can perform autonomous internet searches, ideal for complex reasoning tasks.",
+    "link": "https://huggingface.co/internlm/internlm2-7b",
+    "creator": "Shanghai AI Lab",
+    "parameters": "7B",
+    "ram": "14 GB (FP16), 7 GB (INT8), 4.5 GB (INT4)",
+    "diskSpace": "14 GB (FP16), 4.5 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "PanGu-Alpha-2.6B",
+    "description": "A 2.6 billion parameter Chinese language model developed by Huawei and Pengcheng Lab. Trained on Ascend 910 AI processors, excelling in text generation, knowledge Q&A, retrieval, reasoning, and reading comprehension tasks.",
+    "link": "https://huggingface.co/ModelCloud/pangu_alpha_2_6B",
+    "creator": "Huawei / Pengcheng Lab",
+    "parameters": "2.6B",
+    "ram": "5.2 GB (FP16), 2.6 GB (INT8), 1.6 GB (INT4)",
+    "diskSpace": "5.2 GB (FP16), 1.6 GB (INT4)",
+    "featured": false
+  },
+  {
+    "name": "GLM-10B",
+    "description": "A 10 billion parameter General Language Model from Tsinghua University, using autoregressive blank-filling objective. Pre-trained on The Pile dataset, suitable for both natural language understanding and generation tasks.",
+    "link": "https://huggingface.co/zai-org/glm-10b",
+    "creator": "Tsinghua University",
+    "parameters": "10B",
+    "ram": "20 GB (FP16), 10 GB (INT8), 6 GB (INT4)",
+    "diskSpace": "20 GB (FP16), 6 GB (INT4)",
     "featured": false
   }
 ]

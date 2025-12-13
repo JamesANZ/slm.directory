@@ -50,6 +50,23 @@ header {
   font-style: italic;
 }
 
+.main-nav {
+  margin-top: 15px;
+}
+
+.nav-link {
+  color: #00ffff;
+  text-decoration: none;
+  font-size: 0.95em;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #00ff00;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+  text-decoration: underline;
+}
+
 .hero {
   text-align: center;
   margin-bottom: 40px;
@@ -116,6 +133,26 @@ header {
   margin-bottom: 20px;
   text-align: center;
   text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.browse-intro {
+  text-align: center;
+  color: #cccccc;
+  margin-bottom: 20px;
+  font-size: 1em;
+}
+
+.inline-link {
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.inline-link:hover {
+  color: #00ff00;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+  text-decoration: underline;
 }
 
 .search-container {

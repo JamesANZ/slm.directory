@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .bg { fill: #000000; }
+      .border { fill: none; stroke: #00ff00; stroke-width: 2; }
+      .text { fill: #00ffff; font-family: 'Courier New', monospace; font-size: 24px; font-weight: bold; }
+      .glow { filter: url(#glow); }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect class="bg" width="64" height="64"/>
+  <rect class="border" x="4" y="4" width="56" height="56" rx="2"/>
+  <text class="text glow" x="32" y="42" text-anchor="middle" dominant-baseline="middle">SLM</text>
+</svg>

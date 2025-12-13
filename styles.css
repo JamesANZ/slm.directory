@@ -103,6 +103,211 @@ header {
   font-size: 0.95em;
 }
 
+.search-section {
+  margin-bottom: 40px;
+  padding: 20px;
+  background: rgba(0, 255, 0, 0.05);
+  border: 2px solid #00ff00;
+}
+
+.search-section h2 {
+  color: #00ffff;
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.search-container {
+  margin-bottom: 30px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 15px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1em;
+  background: #000000;
+  border: 2px solid #00ff00;
+  color: #00ff00;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+  border-color: #00ffff;
+}
+
+.search-input::placeholder {
+  color: #666666;
+}
+
+.results-container {
+  display: grid;
+  gap: 20px;
+}
+
+.model-card {
+  background: rgba(0, 255, 0, 0.08);
+  border: 2px solid #00ff00;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.model-card:hover {
+  background: rgba(0, 255, 0, 0.15);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.model-name {
+  color: #00ffff;
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.model-creator {
+  color: #ffff00;
+  font-size: 0.95em;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.model-description {
+  color: #cccccc;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.model-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px dashed #00ff00;
+}
+
+.model-specs .spec {
+  color: #ffffff;
+  font-size: 0.9em;
+}
+
+.model-specs .spec strong {
+  color: #00ffff;
+}
+
+.model-link {
+  display: inline-block;
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.model-link:hover {
+  color: #00ff00;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+  text-decoration: underline;
+}
+
+/* Featured model styling */
+.model-card.featured {
+  background: rgba(255, 255, 0, 0.15);
+  border: 3px solid #ffff00;
+  box-shadow:
+    0 0 20px rgba(255, 255, 0, 0.6),
+    0 0 40px rgba(255, 255, 0, 0.3);
+  position: relative;
+}
+
+.model-card.featured:hover {
+  background: rgba(255, 255, 0, 0.25);
+  box-shadow:
+    0 0 30px rgba(255, 255, 0, 0.8),
+    0 0 60px rgba(255, 255, 0, 0.4);
+  transform: translateY(-3px);
+}
+
+.featured-badge {
+  display: inline-block;
+  background: #ffff00;
+  color: #000000;
+  font-weight: bold;
+  font-size: 0.85em;
+  padding: 5px 12px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 0, 1);
+  }
+}
+
+.model-card.featured .model-name {
+  color: #ffff00;
+  text-shadow:
+    0 0 10px rgba(255, 255, 0, 0.8),
+    0 0 20px rgba(255, 255, 0, 0.4);
+}
+
+.model-card.featured .model-creator {
+  color: #ffff00;
+  text-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
+}
+
+.model-card.featured .model-description {
+  color: #ffffff;
+}
+
+.model-card.featured .model-specs {
+  border-color: #ffff00;
+  background: rgba(255, 255, 0, 0.1);
+}
+
+.model-card.featured .model-specs .spec strong {
+  color: #ffff00;
+}
+
+.model-card.featured .model-link {
+  color: #ffff00;
+  text-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
+}
+
+.model-card.featured .model-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+}
+
+.no-results,
+.error {
+  text-align: center;
+  padding: 30px;
+  color: #ffff00;
+  font-size: 1.1em;
+  background: rgba(255, 255, 0, 0.05);
+  border: 2px dashed #ffff00;
+}
+
+.error {
+  color: #ff0000;
+  border-color: #ff0000;
+  background: rgba(255, 0, 0, 0.05);
+}
+
 .coming-soon {
   text-align: center;
   padding: 30px;
@@ -183,5 +388,14 @@ body::before {
 
   .container {
     padding: 20px;
+  }
+
+  .model-specs {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-section h2 {
+    font-size: 1.3em;
   }
 }

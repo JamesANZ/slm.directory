@@ -25,6 +25,19 @@
           </p>
         </section>
 
+        <section class="search-section">
+          <h2>Search Models</h2>
+          <div class="search-container">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by name, description, creator, or parameters..."
+              class="search-input"
+            />
+          </div>
+          <div id="resultsContainer" class="results-container"></div>
+        </section>
+
         <section class="features">
           <div class="feature-card">
             <h3>📚 Business-Focused Descriptions</h3>
@@ -73,5 +86,96 @@
         <p>SLM Directory &copy; 2025 |</p>
       </footer>
     </div>
+
+    <script>
+      let allModels = [];
+
+      // Load models from JSON file
+      async function loadModels() {
+        try {
+          const response = await fetch("models.json");
+          if (!response.ok) {
+            throw new Error("Failed to load models");
+          }
+          allModels = await response.json();
+          // Show only featured models by default
+          const featuredModels = allModels.filter(
+            (model) => model.featured === true,
+          );
+          displayModels(featuredModels);
+        } catch (error) {
+          console.error("Error loading models:", error);
+          document.getElementById("resultsContainer").innerHTML =
+            '<p class="error">Failed to load models. Please try again later.</p>';
+        }
+      }
+
+      // Search function
+      function searchModels(query) {
+        if (!query.trim()) {
+          // Show only featured models when no search term
+          const featuredModels = allModels.filter(
+            (model) => model.featured === true,
+          );
+          displayModels(featuredModels);
+          return;
+        }
+
+        const searchTerm = query.toLowerCase();
+        const filtered = allModels.filter((model) => {
+          return (
+            model.name.toLowerCase().includes(searchTerm) ||
+            model.description.toLowerCase().includes(searchTerm) ||
+            model.creator.toLowerCase().includes(searchTerm) ||
+            model.parameters.toLowerCase().includes(searchTerm)
+          );
+        });
+
+        // Limit results to 10
+        const limitedResults = filtered.slice(0, 10);
+        displayModels(limitedResults);
+      }
+
+      // Display models
+      function displayModels(models) {
+        const container = document.getElementById("resultsContainer");
+
+        if (models.length === 0) {
+          container.innerHTML =
+            '<p class="no-results">No models found matching your search.</p>';
+          return;
+        }
+
+        container.innerHTML = models
+          .map(
+            (model) => `
+          <div class="model-card ${model.featured ? "featured" : ""}">
+            ${model.featured ? '<span class="featured-badge">⭐ FEATURED</span>' : ""}
+            <h3 class="model-name">${model.name}</h3>
+            <p class="model-creator">By ${model.creator}</p>
+            <p class="model-description">${model.description}</p>
+            <div class="model-specs">
+              <span class="spec"><strong>Parameters:</strong> ${model.parameters}</span>
+              <span class="spec"><strong>RAM:</strong> ${model.ram}</span>
+              <span class="spec"><strong>Disk Space:</strong> ${model.diskSpace}</span>
+            </div>
+            <a href="${model.link}" target="_blank" rel="noopener noreferrer" class="model-link">View on HuggingFace →</a>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      // Initialize on page load
+      document.addEventListener("DOMContentLoaded", () => {
+        loadModels();
+
+        // Add search input event listener
+        const searchInput = document.getElementById("searchInput");
+        searchInput.addEventListener("input", (e) => {
+          searchModels(e.target.value);
+        });
+      });
+    </script>
   </body>
 </html>

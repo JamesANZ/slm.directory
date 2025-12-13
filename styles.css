@@ -120,6 +120,70 @@ header {
   font-size: 0.95em;
 }
 
+.advantages-section {
+  margin-bottom: 30px;
+  background: rgba(0, 255, 0, 0.05);
+  border: 2px solid #00ff00;
+  overflow: hidden;
+}
+
+.advantages-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.advantages-toggle:hover {
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.advantages-toggle h2 {
+  color: #00ffff;
+  font-size: 1.4em;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+.toggle-icon {
+  color: #00ffff;
+  font-size: 1.8em;
+  font-weight: bold;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.advantages-content {
+  color: #cccccc;
+  line-height: 1.8;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 20px;
+}
+
+.advantages-content p {
+  margin-bottom: 15px;
+  padding: 12px 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 3px solid #00ff00;
+}
+
+.advantages-content p:last-child {
+  margin-bottom: 20px;
+}
+
+.advantages-content p strong {
+  color: #00ffff;
+  margin-right: 8px;
+}
+
 .search-section {
   margin-bottom: 40px;
   padding: 20px;
@@ -434,5 +498,18 @@ body::before {
 
   .search-section h2 {
     font-size: 1.3em;
+  }
+
+  .advantages-toggle h2 {
+    font-size: 1.2em;
+  }
+
+  .advantages-content {
+    padding: 0 15px;
+  }
+
+  .advantages-content p {
+    padding: 10px 12px;
+    font-size: 0.9em;
   }
 }

@@ -3,9 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      SLM Directory - Find the Right Small Language Model for Your Business
-    </title>
+    <title>SLM Directory - Find the Right Small Language Model</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -13,23 +11,54 @@
     <div class="container">
       <header>
         <h1 class="logo">SLM.DIRECTORY</h1>
-        <p class="tagline">Small Language Models, Explained in Plain English</p>
+        <p class="tagline">Discover Small Language Models in Plain English</p>
       </header>
 
       <main>
         <section class="hero">
-          <h2>Stop Speaking Tech. Start Solving Problems.</h2>
+          <h2>Find the right SLM for you</h2>
           <p class="intro">
-            SLM Directory translates AI jargon into business solutions. Find the
-            right small language model for your needs without wading through
-            technical documentation.
+            SLM Directory translates AI tech jargon into plain English. Discover
+            the perfect small language model for your project without wading
+            through technical documentation.
           </p>
+        </section>
+
+        <section class="advantages-section">
+          <button
+            class="advantages-toggle"
+            id="advantagesToggle"
+            aria-expanded="false"
+          >
+            <h2>Why Choose Small Language Models?</h2>
+            <span class="toggle-icon">+</span>
+          </button>
+          <div class="advantages-content" id="advantagesContent">
+            <p>
+              <strong>Lightweight:</strong> Run on consumer hardware, edge
+              devices, and mobile platforms.
+            </p>
+            <p>
+              <strong>Privacy-Centric:</strong> Process data locally—nothing
+              leaves your device.
+            </p>
+            <p>
+              <strong>Cost-Effective:</strong> No cloud API fees or expensive
+              GPU infrastructure required.
+            </p>
+            <p>
+              <strong>Additional Benefits:</strong> Faster inference, offline
+              capable, lower energy consumption, and accessible to developers of
+              all sizes.
+            </p>
+          </div>
         </section>
 
         <section class="search-section">
           <h2>Featured Models</h2>
           <p class="browse-intro">
-            Discover featured Small Language Models.
+            Explore our curated selection of featured Small Language Models
+            below.
             <a href="browse.html" class="inline-link">Browse all models →</a>
           </p>
           <div class="search-container">
@@ -41,49 +70,6 @@
             />
           </div>
           <div id="resultsContainer" class="results-container"></div>
-        </section>
-
-        <section class="features">
-          <div class="feature-card">
-            <h3>📚 Business-Focused Descriptions</h3>
-            <p>
-              Every model is explained in terms of what problems it solves, not
-              just what it does technically. No PhD required.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <h3>🔍 Comprehensive Catalog</h3>
-            <p>
-              Automatically sourced from Hugging Face, organized and translated
-              for business decision-makers.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <h3>⭐ Featured Listings</h3>
-            <p>
-              Stand out from the crowd. Get your model featured prominently to
-              reach the right audience.
-            </p>
-          </div>
-
-          <div class="feature-card">
-            <h3>✏️ Owner Control</h3>
-            <p>
-              Model owners can claim and customize their listings to accurately
-              represent their solution.
-            </p>
-          </div>
-        </section>
-
-        <section class="coming-soon">
-          <h2>Coming Soon</h2>
-          <p>
-            We're building the definitive directory for Small Language Models.
-            The authoritative source for SLMs, recognized by the community.
-          </p>
-          <p class="highlight">Stay tuned for launch!</p>
         </section>
       </main>
 
@@ -171,6 +157,24 @@
           .join("");
       }
 
+      // Toggle advantages section
+      function toggleAdvantages() {
+        const toggle = document.getElementById("advantagesToggle");
+        const content = document.getElementById("advantagesContent");
+        const icon = toggle.querySelector(".toggle-icon");
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+
+        if (isExpanded) {
+          content.style.maxHeight = "0";
+          icon.textContent = "+";
+          toggle.setAttribute("aria-expanded", "false");
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px";
+          icon.textContent = "−";
+          toggle.setAttribute("aria-expanded", "true");
+        }
+      }
+
       // Initialize on page load
       document.addEventListener("DOMContentLoaded", () => {
         loadModels();
@@ -180,6 +184,10 @@
         searchInput.addEventListener("input", (e) => {
           searchModels(e.target.value);
         });
+
+        // Add advantages toggle event listener
+        const advantagesToggle = document.getElementById("advantagesToggle");
+        advantagesToggle.addEventListener("click", toggleAdvantages);
       });
     </script>
   </body>

@@ -1,0 +1,297 @@
+import { useState, useEffect } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import { IModel } from "../types";
+
+export default function Home() {
+  const [allModels, setAllModels] = useState<IModel[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isAdvantagesOpen, setIsAdvantagesOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [emailMessage, setEmailMessage] = useState("");
+  const [emailMessageType, setEmailMessageType] = useState<
+    "success" | "error" | ""
+  >("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showForm, setShowForm] = useState(true);
+
+  useEffect(() => {
+    loadModels();
+  }, []);
+
+  const loadModels = async () => {
+    try {
+      const response = await fetch("/api/models");
+      if (!response.ok) {
+        throw new Error("Failed to load models");
+      }
+      const models = await response.json();
+      setAllModels(models);
+    } catch (error) {
+      console.error("Error loading models:", error);
+    }
+  };
+
+  const searchModels = (query: string) => {
+    setSearchQuery(query);
+  };
+
+  const filteredModels = searchQuery.trim()
+    ? allModels
+        .filter((model) => {
+          const searchTerm = searchQuery.toLowerCase();
+          return (
+            model.name.toLowerCase().includes(searchTerm) ||
+            model.description.toLowerCase().includes(searchTerm) ||
+            model.creator.toLowerCase().includes(searchTerm) ||
+            model.parameters.toLowerCase().includes(searchTerm)
+          );
+        })
+        .slice(0, 10)
+    : allModels.filter((model) => model.featured === true);
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      setEmailMessage("Please enter a valid email address.");
+      setEmailMessageType("error");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const formData = new FormData();
+      formData.append("email", email);
+
+      const response = await fetch("https://formspree.io/f/xzznoqda", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: formData,
+      });
+
+      if (response.ok) {
+        let data;
+        try {
+          data = await response.json();
+        } catch {
+          data = { success: true };
+        }
+
+        if (data.success !== false) {
+          setShowForm(false);
+          setEmailMessage("Thanks for subscribing!");
+          setEmailMessageType("success");
+        } else {
+          throw new Error(data.error || "Submission failed");
+        }
+      } else {
+        throw new Error("Submission failed");
+      }
+    } catch (error: any) {
+      if (
+        error.message.includes("Failed to fetch") ||
+        error.message.includes("NetworkError") ||
+        error.name === "TypeError"
+      ) {
+        setShowForm(false);
+        setEmailMessage("Thanks for subscribing!");
+        setEmailMessageType("success");
+      } else {
+        setEmailMessage("✗ Something went wrong. Please try again later.");
+        setEmailMessageType("error");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <>
+      <Head>
+        <title>SLM Directory - Find the Right Small Language Model</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function (h, o, t, j, a, r) {
+                h.hj =
+                  h.hj ||
+                  function () {
+                    (h.hj.q = h.hj.q || []).push(arguments);
+                  };
+                h._hjSettings = { hjid: 6600979, hjsv: 6 };
+                a = o.getElementsByTagName("head")[0];
+                r = o.createElement("script");
+                r.async = 1;
+                r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+                a.appendChild(r);
+              })(window, document, "https://static.hotjar.com/c/hotjar-", ".js?sv=");
+            `,
+          }}
+        />
+      </Head>
+      <div className="container">
+        <header>
+          <h1 className="logo">SLM.DIRECTORY</h1>
+          <p className="tagline">
+            Discover Small Language Models in Plain English
+          </p>
+        </header>
+
+        <main>
+          <section className="hero">
+            <h2>Find the right SLM for you</h2>
+            <p className="intro">
+              SLM Directory translates AI tech jargon into plain English.
+              Discover the perfect small language model for your project without
+              wading through technical documentation.
+            </p>
+            <div className="email-signup">
+              {showForm ? (
+                <form className="email-form" onSubmit={handleEmailSubmit}>
+                  <label htmlFor="emailInput" className="sr-only">
+                    Email address
+                  </label>
+                  <input
+                    type="email"
+                    id="emailInput"
+                    name="email"
+                    className="email-input"
+                    placeholder="Paste your email address to receive updates..."
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="submit-btn"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Submitting..." : "Subscribe"}
+                  </button>
+                </form>
+              ) : null}
+              {emailMessage && (
+                <div
+                  className={`message ${emailMessageType}`}
+                  style={{ display: "block" }}
+                >
+                  {emailMessage}
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="advantages-section">
+            <button
+              className="advantages-toggle"
+              onClick={() => setIsAdvantagesOpen(!isAdvantagesOpen)}
+              aria-expanded={isAdvantagesOpen}
+            >
+              <h2>Why Choose Small Language Models?</h2>
+              <span className="toggle-icon">
+                {isAdvantagesOpen ? "−" : "+"}
+              </span>
+            </button>
+            <div
+              className="advantages-content"
+              style={{
+                maxHeight: isAdvantagesOpen ? "1000px" : "0",
+              }}
+            >
+              <p>
+                <strong>Lightweight:</strong> Run on consumer hardware, edge
+                devices, and mobile platforms.
+              </p>
+              <p>
+                <strong>Privacy-Centric:</strong> Process data locally—nothing
+                leaves your device.
+              </p>
+              <p>
+                <strong>Cost-Effective:</strong> No cloud API fees or expensive
+                GPU infrastructure required.
+              </p>
+              <p>
+                <strong>Additional Benefits:</strong> Faster inference, offline
+                capable, lower energy consumption, and accessible to developers
+                of all sizes.
+              </p>
+            </div>
+          </section>
+
+          <section className="search-section">
+            <h2>Featured Models</h2>
+            <p className="browse-intro">
+              Explore our curated selection of featured Small Language Models
+              below.
+              <Link href="/browse" className="inline-link">
+                {" "}
+                Browse all models →
+              </Link>
+            </p>
+            <div className="search-container">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name, description, creator, or parameters..."
+                className="search-input"
+                value={searchQuery}
+                onChange={(e) => searchModels(e.target.value)}
+              />
+            </div>
+            <div className="results-container">
+              {filteredModels.length === 0 ? (
+                <p className="no-results">
+                  No models found matching your search.
+                </p>
+              ) : (
+                filteredModels.map((model, index) => (
+                  <div
+                    key={index}
+                    className={`model-card ${model.featured ? "featured" : ""}`}
+                  >
+                    {model.featured && (
+                      <span className="featured-badge">⭐ FEATURED</span>
+                    )}
+                    <h3 className="model-name">{model.name}</h3>
+                    <p className="model-creator">By {model.creator}</p>
+                    <p className="model-description">{model.description}</p>
+                    <div className="model-specs">
+                      <span className="spec">
+                        <strong>Parameters:</strong> {model.parameters}
+                      </span>
+                      <span className="spec">
+                        <strong>RAM:</strong> {model.ram}
+                      </span>
+                      <span className="spec">
+                        <strong>Disk Space:</strong> {model.diskSpace}
+                      </span>
+                    </div>
+                    <a
+                      href={model.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="model-link"
+                    >
+                      View on HuggingFace →
+                    </a>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
+        </main>
+
+        <footer>
+          <p>SLM Directory &copy; 2025</p>
+        </footer>
+      </div>
+    </>
+  );
+}

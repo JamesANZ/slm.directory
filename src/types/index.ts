@@ -1,0 +1,56 @@
+import { Types } from "mongoose";
+
+export interface ISubmission {
+  _id?: Types.ObjectId;
+  userEmail: string;
+  name: string;
+  description: string;
+  link: string;
+  creator: string;
+  parameters: string;
+  ram: string;
+  diskSpace: string;
+  featured: boolean;
+  paymentStatus: "none" | "active" | "past_due" | "canceled";
+  stripeSubscriptionId?: string;
+  status: "pending" | "approved" | "rejected";
+  createdAt: Date;
+  approvedAt?: Date;
+  rejectedAt?: Date;
+}
+
+export interface IUser {
+  _id?: Types.ObjectId;
+  email: string;
+  name: string;
+  createdAt: Date;
+}
+
+export interface IModel {
+  name: string;
+  description: string;
+  link: string;
+  creator: string;
+  parameters: string;
+  ram: string;
+  diskSpace: string;
+  featured: boolean;
+}
+
+export interface SubmitRequest {
+  userEmail: string;
+  name: string;
+  description: string;
+  link: string;
+  creator: string;
+  parameters: string;
+  ram: string;
+  diskSpace: string;
+  featured: boolean;
+}
+
+// Re-export Stripe types
+export type {
+  StripeCheckoutSessionRequest,
+  StripeWebhookEvent,
+} from "./stripe";

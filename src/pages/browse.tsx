@@ -1,0 +1,160 @@
+import { useState, useEffect } from "react";
+import Head from "next/head";
+import Link from "next/link";
+import { IModel } from "../types";
+
+export default function Browse() {
+  const [allModels, setAllModels] = useState<IModel[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    loadModels();
+  }, []);
+
+  const loadModels = async () => {
+    try {
+      const response = await fetch("/api/models");
+      if (!response.ok) {
+        throw new Error("Failed to load models");
+      }
+      const models = await response.json();
+      setAllModels(models);
+    } catch (error) {
+      console.error("Error loading models:", error);
+    }
+  };
+
+  const sortModels = (models: IModel[]): IModel[] => {
+    const featured = models.filter((model) => model.featured === true);
+    const nonFeatured = models.filter((model) => model.featured !== true);
+
+    const sortedFeatured = featured.sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
+    const sortedNonFeatured = nonFeatured.sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
+
+    return [...sortedFeatured, ...sortedNonFeatured];
+  };
+
+  const filteredModels = searchQuery.trim()
+    ? allModels
+        .filter((model) => {
+          const searchTerm = searchQuery.toLowerCase();
+          return (
+            model.name.toLowerCase().includes(searchTerm) ||
+            model.description.toLowerCase().includes(searchTerm) ||
+            model.creator.toLowerCase().includes(searchTerm) ||
+            model.parameters.toLowerCase().includes(searchTerm)
+          );
+        })
+        .slice(0, 10)
+    : sortModels(allModels);
+
+  return (
+    <>
+      <Head>
+        <title>Browse All Models - SLM Directory</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function (h, o, t, j, a, r) {
+                h.hj =
+                  h.hj ||
+                  function () {
+                    (h.hj.q = h.hj.q || []).push(arguments);
+                  };
+                h._hjSettings = { hjid: 6600979, hjsv: 6 };
+                a = o.getElementsByTagName("head")[0];
+                r = o.createElement("script");
+                r.async = 1;
+                r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+                a.appendChild(r);
+              })(window, document, "https://static.hotjar.com/c/hotjar-", ".js?sv=");
+            `,
+          }}
+        />
+      </Head>
+      <div className="container">
+        <header>
+          <h1 className="logo">SLM.DIRECTORY</h1>
+          <p className="tagline">
+            Small Language Models, Explained in Plain English
+          </p>
+          <nav className="main-nav">
+            <Link href="/" className="nav-link">
+              ← Home
+            </Link>
+          </nav>
+        </header>
+
+        <main>
+          <section className="search-section">
+            <h2>Browse All Models</h2>
+            <p className="browse-intro">
+              Browse the complete catalog of Small Language Models. Use the
+              search below to filter results.
+            </p>
+            <div className="search-container">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name, description, creator, or parameters..."
+                className="search-input"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+            <div className="results-container">
+              {filteredModels.length === 0 ? (
+                <p className="no-results">
+                  No models found matching your search.
+                </p>
+              ) : (
+                filteredModels.map((model, index) => (
+                  <div
+                    key={index}
+                    className={`model-card ${model.featured ? "featured" : ""}`}
+                  >
+                    {model.featured && (
+                      <span className="featured-badge">⭐ FEATURED</span>
+                    )}
+                    <h3 className="model-name">{model.name}</h3>
+                    <p className="model-creator">By {model.creator}</p>
+                    <p className="model-description">{model.description}</p>
+                    <div className="model-specs">
+                      <span className="spec">
+                        <strong>Parameters:</strong> {model.parameters}
+                      </span>
+                      <span className="spec">
+                        <strong>RAM:</strong> {model.ram}
+                      </span>
+                      <span className="spec">
+                        <strong>Disk Space:</strong> {model.diskSpace}
+                      </span>
+                    </div>
+                    <a
+                      href={model.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="model-link"
+                    >
+                      View on HuggingFace →
+                    </a>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
+        </main>
+
+        <footer>
+          <p>SLM Directory &copy; 2025 |</p>
+        </footer>
+      </div>
+    </>
+  );
+}

@@ -48,8 +48,7 @@ export default function Home() {
             model.parameters.toLowerCase().includes(searchTerm)
           );
         })
-        .slice(0, 10)
-    : allModels.filter((model) => model.featured === true);
+    : allModels;
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

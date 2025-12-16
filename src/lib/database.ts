@@ -1,14 +1,26 @@
 import mongoose from "mongoose";
 
+const DATABASE_NAME = "models";
+
 export const connectDatabase = async (): Promise<void> => {
   // Default to localhost MongoDB if MONGODB_URI is not set
-  const mongoUri =
-    process.env.MONGODB_URI || "mongodb://localhost:27017/slm-directory";
+  let mongoUri =
+    process.env.MONGODB_URI || `mongodb://localhost:27017/${DATABASE_NAME}`;
 
-  if (!process.env.MONGODB_URI) {
-    console.log(
-      "MONGODB_URI not set, using default: mongodb://localhost:27017/slm-directory",
-    );
+  // Ensure database name is in the connection string
+  if (
+    mongoUri &&
+    !mongoUri.includes(`/${DATABASE_NAME}`) &&
+    !mongoUri.includes(`/${DATABASE_NAME}?`)
+  ) {
+    // If URI doesn't have a database name, append it
+    const separator = mongoUri.includes("?") ? "&" : "?";
+    if (mongoUri.endsWith("/") || mongoUri.match(/\/[^\/\?]+$/)) {
+      // Already has a path, replace or append database name
+      mongoUri = mongoUri.replace(/\/[^\/\?]*(\?|$)/, `/${DATABASE_NAME}$1`);
+    } else {
+      mongoUri = `${mongoUri}/${DATABASE_NAME}`;
+    }
   }
 
   // If already connected, return early
@@ -17,31 +29,15 @@ export const connectDatabase = async (): Promise<void> => {
   }
 
   try {
-    // Set connection options
+    // Set connection options with explicit database name
     const options = {
-      serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of 30s
-      socketTimeoutMS: 45000, // Close sockets after 45s of inactivity
+      dbName: DATABASE_NAME,
+      serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 45000,
     };
 
     await mongoose.connect(mongoUri, options);
-    console.log(
-      `Connected to MongoDB at ${mongoUri.replace(/\/\/.*@/, "//***@")}`,
-    ); // Hide credentials in log
-
-    // Handle connection events
-    mongoose.connection.on("error", (err) => {
-      console.error("MongoDB connection error:", err);
-    });
-
-    mongoose.connection.on("disconnected", () => {
-      console.warn("MongoDB disconnected");
-    });
-
-    mongoose.connection.on("reconnected", () => {
-      console.log("MongoDB reconnected");
-    });
   } catch (error) {
-    console.error("MongoDB connection error:", error);
-    throw error; // Let the caller handle the error
+    throw error;
   }
 };

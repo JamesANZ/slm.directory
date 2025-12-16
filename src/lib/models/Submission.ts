@@ -1,6 +1,8 @@
 import mongoose, { Schema, Document } from "mongoose";
 import { ISubmission } from "../../types";
 
+const COLLECTION_NAME = "models";
+
 export interface ISubmissionDocument
   extends Omit<ISubmission, "_id">, Document {
   _id: mongoose.Types.ObjectId;
@@ -88,4 +90,8 @@ const SubmissionSchema = new Schema<ISubmissionDocument>({
 
 export const Submission =
   mongoose.models.Submission ||
-  mongoose.model<ISubmissionDocument>("Submission", SubmissionSchema);
+  mongoose.model<ISubmissionDocument>(
+    "Submission",
+    SubmissionSchema,
+    COLLECTION_NAME,
+  );

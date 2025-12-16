@@ -40,7 +40,6 @@ export const syncModelsToJson = async (): Promise<void> => {
     // Write file with error handling
     try {
       await fs.writeFile(jsonPath, JSON.stringify(models, null, 2), "utf-8");
-      console.log(`Synced ${models.length} models to models.json`);
     } catch (writeError) {
       console.error("Error writing models.json file:", writeError);
       throw new Error(`Failed to write models.json: ${writeError}`);

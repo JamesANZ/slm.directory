@@ -12,7 +12,6 @@ const SEED_EMAIL = "system@slm.directory";
 
 async function seedDatabase() {
   try {
-    console.log("Connecting to database...");
     await connectDatabase();
 
     // Read models.json
@@ -20,10 +19,7 @@ async function seedDatabase() {
     const modelsData = fs.readFileSync(modelsPath, "utf-8");
     const models: IModel[] = JSON.parse(modelsData);
 
-    console.log(`Found ${models.length} models to seed`);
-
     let created = 0;
-    let skipped = 0;
     let updated = 0;
 
     for (const model of models) {
@@ -40,11 +36,9 @@ async function seedDatabase() {
         existing.diskSpace = model.diskSpace;
         existing.featured = model.featured;
         existing.status = "approved";
-        // Set payment status to active if featured, otherwise none
         existing.paymentStatus = model.featured ? "active" : "none";
         await existing.save();
         updated++;
-        console.log(`Updated: ${model.name}`);
       } else {
         // Create new submission
         const submission = new Submission({
@@ -64,15 +58,8 @@ async function seedDatabase() {
 
         await submission.save();
         created++;
-        console.log(`Created: ${model.name}`);
       }
     }
-
-    console.log("\n=== Seeding Complete ===");
-    console.log(`Created: ${created}`);
-    console.log(`Updated: ${updated}`);
-    console.log(`Skipped: ${skipped}`);
-    console.log(`Total: ${models.length}`);
 
     process.exit(0);
   } catch (error) {

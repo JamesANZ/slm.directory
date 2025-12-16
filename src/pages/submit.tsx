@@ -1,0 +1,370 @@
+import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/router";
+import Head from "next/head";
+import Link from "next/link";
+import Header from "../components/Header";
+import { SubmitRequest } from "../types";
+
+export default function Submit() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  const [formData, setFormData] = useState<SubmitRequest>({
+    userEmail: "",
+    name: "",
+    description: "",
+    link: "",
+    creator: "",
+    parameters: "",
+    ram: "",
+    diskSpace: "",
+    featured: false,
+  });
+
+  // Redirect to sign in if not authenticated
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/auth/signin?callbackUrl=/submit");
+    }
+  }, [status, router]);
+
+  // Set user email when session is available
+  useEffect(() => {
+    if (session?.user?.email) {
+      setFormData((prev) => ({
+        ...prev,
+        userEmail: session.user.email || "",
+      }));
+    }
+  }, [session]);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value, type } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]:
+        type === "checkbox" ? (e.target as HTMLInputElement).checked : value,
+    }));
+    // Clear message when user starts typing
+    if (message) {
+      setMessage(null);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setMessage(null);
+
+    try {
+      const response = await fetch("/api/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.errors
+            ? Array.isArray(data.errors)
+              ? data.errors.join(", ")
+              : data.errors
+            : data.error || "Failed to submit",
+        );
+      }
+
+      // Success
+      setMessage({
+        type: "success",
+        text: formData.featured
+          ? "Submission received! You'll be redirected to complete payment for featured listing."
+          : "Submission received successfully! Your model will be reviewed and displayed soon.",
+      });
+
+      // Reset form
+      setFormData({
+        userEmail: session?.user?.email || "",
+        name: "",
+        description: "",
+        link: "",
+        creator: "",
+        parameters: "",
+        ram: "",
+        diskSpace: "",
+        featured: false,
+      });
+
+      // If featured, redirect to payment (when implemented)
+      if (formData.featured && data.requiresPayment) {
+        // TODO: Redirect to Stripe checkout when payment is implemented
+        // router.push(`/checkout?submissionId=${data.submissionId}`);
+      }
+    } catch (error: any) {
+      setMessage({
+        type: "error",
+        text: error.message || "Failed to submit. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Show loading state while checking authentication
+  if (status === "loading") {
+    return (
+      <>
+        <Head>
+          <title>Submit a Model - SLM Directory</title>
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+          />
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        </Head>
+        <Header />
+        <div className="container">
+          <p>Loading...</p>
+        </div>
+      </>
+    );
+  }
+
+  // Don't render form if not authenticated (will redirect)
+  if (status === "unauthenticated") {
+    return null;
+  }
+
+  return (
+    <>
+      <Head>
+        <title>Submit a Model - SLM Directory</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      </Head>
+      <Header />
+      <div className="container">
+        <div className="page-header">
+          <h1>Submit a Model</h1>
+          <p className="tagline">
+            Share your Small Language Model with the community
+          </p>
+          <nav className="main-nav">
+            <Link href="/" className="nav-link">
+              ← Home
+            </Link>
+          </nav>
+        </div>
+
+        <main>
+          <form onSubmit={handleSubmit} className="submit-form">
+            <div className="form-section">
+              <h2>Model Information</h2>
+
+              <div className="form-group">
+                <label htmlFor="name">
+                  Model Name <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  maxLength={200}
+                  placeholder="e.g., TinyLlama"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="description">
+                  Description <span className="required">*</span>
+                </label>
+                <textarea
+                  id="description"
+                  name="description"
+                  value={formData.description}
+                  onChange={handleChange}
+                  required
+                  maxLength={2000}
+                  rows={5}
+                  placeholder="Describe your model in plain English. What makes it special? What use cases is it good for?"
+                />
+                <small className="char-count">
+                  {formData.description.length}/2000 characters
+                </small>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="link">
+                  Link (URL) <span className="required">*</span>
+                </label>
+                <input
+                  type="url"
+                  id="link"
+                  name="link"
+                  value={formData.link}
+                  onChange={handleChange}
+                  required
+                  placeholder="https://huggingface.co/..."
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="creator">
+                  Creator/Company <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="creator"
+                  name="creator"
+                  value={formData.creator}
+                  onChange={handleChange}
+                  required
+                  maxLength={200}
+                  placeholder="e.g., TinyLlama Team"
+                />
+              </div>
+            </div>
+
+            <div className="form-section">
+              <h2>Technical Specifications</h2>
+
+              <div className="form-group">
+                <label htmlFor="parameters">
+                  Parameters <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="parameters"
+                  name="parameters"
+                  value={formData.parameters}
+                  onChange={handleChange}
+                  required
+                  maxLength={50}
+                  placeholder="e.g., 1.1B, 7B, 3.8B"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="ram">
+                  RAM Requirements <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="ram"
+                  name="ram"
+                  value={formData.ram}
+                  onChange={handleChange}
+                  required
+                  maxLength={200}
+                  placeholder="e.g., 2.3 GB (FP16), 1.1 GB (INT8), 600 MB (INT4)"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="diskSpace">
+                  Disk Space Requirements <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="diskSpace"
+                  name="diskSpace"
+                  value={formData.diskSpace}
+                  onChange={handleChange}
+                  required
+                  maxLength={200}
+                  placeholder="e.g., 2.3 GB (FP16), 0.64 GB (4-bit quantized)"
+                />
+              </div>
+            </div>
+
+            <div className="form-section">
+              <h2>Listing Options</h2>
+
+              <div className="form-group">
+                <label className="listing-options-label">
+                  Choose your listing type <span className="required">*</span>
+                </label>
+                <div className="listing-options">
+                  <label
+                    className={`listing-option ${!formData.featured ? "selected" : ""}`}
+                  >
+                    <input
+                      type="radio"
+                      name="featured"
+                      value="false"
+                      checked={!formData.featured}
+                      onChange={() =>
+                        setFormData((prev) => ({ ...prev, featured: false }))
+                      }
+                    />
+                    <div className="option-content">
+                      <span className="option-title">Standard (Free)</span>
+                      <span className="option-description">
+                        Get your model listed in our directory and reach
+                        developers looking for small language models.
+                      </span>
+                    </div>
+                  </label>
+                  <label
+                    className={`listing-option featured-option ${formData.featured ? "selected" : ""}`}
+                  >
+                    <input
+                      type="radio"
+                      name="featured"
+                      value="true"
+                      checked={formData.featured}
+                      onChange={() =>
+                        setFormData((prev) => ({ ...prev, featured: true }))
+                      }
+                    />
+                    <div className="option-content">
+                      <span className="option-title">
+                        Featured ($100/month)
+                      </span>
+                      <span className="option-description">
+                        Get prime placement in the featured section at the top
+                        for maximum visibility.
+                      </span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            {message && (
+              <div className={`message ${message.type}`}>{message.text}</div>
+            )}
+
+            <div className="form-actions">
+              <button
+                type="submit"
+                className="submit-btn"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Submitting..." : "Submit Model"}
+              </button>
+            </div>
+          </form>
+        </main>
+
+        <footer>
+          <p>SLM Directory &copy; 2025</p>
+        </footer>
+      </div>
+    </>
+  );
+}

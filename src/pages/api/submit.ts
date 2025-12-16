@@ -28,7 +28,11 @@ export default async function handler(
       return res.status(401).json({ error: "User email not found in session" });
     }
 
-    const submissionData: SubmitRequest = req.body;
+    const userEmail = session.user.email;
+    const submissionData: SubmitRequest = {
+      ...req.body,
+      userEmail: userEmail, // Use session email, not the one from request body
+    };
 
     // Validate input
     const validation = validateSubmission(submissionData);
@@ -45,8 +49,6 @@ export default async function handler(
         .replace(/on\w+=/gi, "");
     };
 
-    const userEmail = session.user.email;
-
     const submission = new Submission({
       userEmail: userEmail,
       name: sanitizeString(submissionData.name),
@@ -58,7 +60,8 @@ export default async function handler(
       diskSpace: sanitizeString(submissionData.diskSpace),
       featured: submissionData.featured,
       paymentStatus: "none",
-      status: "pending",
+      status: "approved", // Auto-approve submissions so they're displayed immediately
+      approvedAt: new Date(),
     });
 
     await submission.save();

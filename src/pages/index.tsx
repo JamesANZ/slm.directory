@@ -37,18 +37,18 @@ export default function Home() {
     setSearchQuery(query);
   };
 
-  const filteredModels = searchQuery.trim()
-    ? allModels
-        .filter((model) => {
-          const searchTerm = searchQuery.toLowerCase();
-          return (
-            model.name.toLowerCase().includes(searchTerm) ||
-            model.description.toLowerCase().includes(searchTerm) ||
-            model.creator.toLowerCase().includes(searchTerm) ||
-            model.parameters.toLowerCase().includes(searchTerm)
-          );
-        })
-    : allModels;
+  const filteredModels = allModels
+    .filter((model) => model.featured === true)
+    .filter((model) => {
+      if (!searchQuery.trim()) return true;
+      const searchTerm = searchQuery.toLowerCase();
+      return (
+        model.name.toLowerCase().includes(searchTerm) ||
+        model.description.toLowerCase().includes(searchTerm) ||
+        model.creator.toLowerCase().includes(searchTerm) ||
+        model.parameters.toLowerCase().includes(searchTerm)
+      );
+    });
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,7 +114,8 @@ export default function Home() {
     <>
       <Head>
         <title>
-          SLM.DIRECTORY - Discover Small Language Model Projects in Plain English
+          SLM.DIRECTORY - Discover Small Language Model Projects in Plain
+          English
         </title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -145,8 +146,8 @@ export default function Home() {
             <h2>Find the right SLM for you</h2>
             <p className="intro">
               SLM Directory translates AI tech jargon into plain English.
-              Discover the perfect small language model project for your needs without
-              wading through technical documentation.
+              Discover the perfect small language model project for your needs
+              without wading through technical documentation.
             </p>
             <div className="email-signup">
               {showForm ? (
@@ -224,8 +225,8 @@ export default function Home() {
           <section className="search-section">
             <h2>Featured Projects</h2>
             <p className="browse-intro">
-              Explore our curated selection of featured Small Language Model projects
-              below.
+              Explore our curated selection of featured Small Language Model
+              projects below.
               <Link href="/browse" className="inline-link">
                 {" "}
                 Browse all projects →

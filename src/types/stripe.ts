@@ -10,4 +10,3 @@ export type StripeWebhookEvent =
   | "customer.subscription.deleted"
   | "invoice.payment_failed"
   | "invoice.payment_succeeded";
-

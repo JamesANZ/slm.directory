@@ -96,8 +96,8 @@ export default function Browse() {
           <section className="search-section">
             <h2>Browse All Projects</h2>
             <p className="browse-intro">
-              Browse the complete catalog of Small Language Model projects. Use the
-              search below to filter results.
+              Browse the complete catalog of Small Language Model projects. Use
+              the search below to filter results.
             </p>
             <div className="search-container">
               <input

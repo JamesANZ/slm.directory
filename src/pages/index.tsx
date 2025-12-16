@@ -114,7 +114,9 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>SLM Directory - Find the Right Small Language Model</title>
+        <title>
+          SLM.DIRECTORY - Discover Small Language Models in Plain English
+        </title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <script
@@ -139,12 +141,6 @@ export default function Home() {
       </Head>
       <Header />
       <div className="container">
-        <div className="page-header">
-          <p className="tagline">
-            Discover Small Language Models in Plain English
-          </p>
-        </div>
-
         <main>
           <section className="hero">
             <h2>Find the right SLM for you</h2>

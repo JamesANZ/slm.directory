@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { connectDatabase } from "../../lib/database";
 import { Submission } from "../../lib/models/Submission";
 import { validateSubmission } from "../../lib/utils/validation";
+import { requireAuth, getSession } from "../../lib/utils/auth";
 import { SubmitRequest } from "../../types";
 
 export default async function handler(
@@ -12,8 +13,20 @@ export default async function handler(
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  // Require authentication
+  const isAuthenticated = await requireAuth(req, res);
+  if (!isAuthenticated) {
+    return;
+  }
+
   try {
     await connectDatabase();
+
+    // Get user email from session
+    const session = await getSession(req, res);
+    if (!session?.user?.email) {
+      return res.status(401).json({ error: "User email not found in session" });
+    }
 
     const submissionData: SubmitRequest = req.body;
 
@@ -32,8 +45,10 @@ export default async function handler(
         .replace(/on\w+=/gi, "");
     };
 
+    const userEmail = session.user.email;
+
     const submission = new Submission({
-      userEmail: submissionData.userEmail.trim().toLowerCase(),
+      userEmail: userEmail,
       name: sanitizeString(submissionData.name),
       description: sanitizeString(submissionData.description),
       link: submissionData.link.trim(),

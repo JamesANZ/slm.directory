@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import AuthButton from "../components/AuthButton";
 import { IModel } from "../types";
 
 export default function Home() {
@@ -138,10 +139,22 @@ export default function Home() {
       </Head>
       <div className="container">
         <header>
-          <h1 className="logo">SLM.DIRECTORY</h1>
-          <p className="tagline">
-            Discover Small Language Models in Plain English
-          </p>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            <div>
+              <h1 className="logo">SLM.DIRECTORY</h1>
+              <p className="tagline">
+                Discover Small Language Models in Plain English
+              </p>
+            </div>
+            <AuthButton />
+          </div>
         </header>
 
         <main>

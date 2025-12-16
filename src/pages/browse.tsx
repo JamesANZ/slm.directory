@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import AuthButton from "../components/AuthButton";
 import { IModel } from "../types";
 
 export default function Browse() {
@@ -80,15 +81,27 @@ export default function Browse() {
       </Head>
       <div className="container">
         <header>
-          <h1 className="logo">SLM.DIRECTORY</h1>
-          <p className="tagline">
-            Small Language Models, Explained in Plain English
-          </p>
-          <nav className="main-nav">
-            <Link href="/" className="nav-link">
-              ← Home
-            </Link>
-          </nav>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            <div>
+              <h1 className="logo">SLM.DIRECTORY</h1>
+              <p className="tagline">
+                Small Language Models, Explained in Plain English
+              </p>
+              <nav className="main-nav">
+                <Link href="/" className="nav-link">
+                  ← Home
+                </Link>
+              </nav>
+            </div>
+            <AuthButton />
+          </div>
         </header>
 
         <main>

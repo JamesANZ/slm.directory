@@ -56,7 +56,7 @@ export default function Browse() {
   return (
     <>
       <Head>
-        <title>Browse All Models - SLM Directory</title>
+        <title>Browse All Projects - SLM Directory</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <script
@@ -83,7 +83,7 @@ export default function Browse() {
       <div className="container">
         <div className="page-header">
           <p className="tagline">
-            Small Language Models, Explained in Plain English
+            Small Language Model Projects, Explained in Plain English
           </p>
           <nav className="main-nav">
             <Link href="/" className="nav-link">
@@ -94,9 +94,9 @@ export default function Browse() {
 
         <main>
           <section className="search-section">
-            <h2>Browse All Models</h2>
+            <h2>Browse All Projects</h2>
             <p className="browse-intro">
-              Browse the complete catalog of Small Language Models. Use the
+              Browse the complete catalog of Small Language Model projects. Use the
               search below to filter results.
             </p>
             <div className="search-container">
@@ -112,7 +112,7 @@ export default function Browse() {
             <div className="results-container">
               {filteredModels.length === 0 ? (
                 <p className="no-results">
-                  No models found matching your search.
+                  No projects found matching your search.
                 </p>
               ) : (
                 filteredModels.map((model, index) => (

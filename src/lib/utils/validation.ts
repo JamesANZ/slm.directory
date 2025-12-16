@@ -29,13 +29,13 @@ export const validateSubmission = (
 
   // Name validation
   if (!data.name || typeof data.name !== "string") {
-    errors.push("Model name is required");
+    errors.push("Project name is required");
   } else {
     const name = sanitizeString(data.name);
     if (name.length === 0) {
-      errors.push("Model name is required");
+      errors.push("Project name is required");
     } else if (name.length > 200) {
-      errors.push("Model name must be 200 characters or less");
+      errors.push("Project name must be 200 characters or less");
     }
   }
 

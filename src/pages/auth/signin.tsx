@@ -26,7 +26,7 @@ export default function SignIn() {
       <div className="container">
         <header>
           <h1 className="logo">SLM.DIRECTORY</h1>
-          <p className="tagline">Sign in to submit or edit models</p>
+          <p className="tagline">Sign in to submit or edit projects</p>
         </header>
 
         <main style={{ maxWidth: "500px", margin: "2rem auto" }}>

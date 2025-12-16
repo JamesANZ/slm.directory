@@ -114,7 +114,7 @@ export default function Home() {
     <>
       <Head>
         <title>
-          SLM.DIRECTORY - Discover Small Language Models in Plain English
+          SLM.DIRECTORY - Discover Small Language Model Projects in Plain English
         </title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -145,7 +145,7 @@ export default function Home() {
             <h2>Find the right SLM for you</h2>
             <p className="intro">
               SLM Directory translates AI tech jargon into plain English.
-              Discover the perfect small language model for your project without
+              Discover the perfect small language model project for your needs without
               wading through technical documentation.
             </p>
             <div className="email-signup">
@@ -222,13 +222,13 @@ export default function Home() {
           </section>
 
           <section className="search-section">
-            <h2>Featured Models</h2>
+            <h2>Featured Projects</h2>
             <p className="browse-intro">
-              Explore our curated selection of featured Small Language Models
+              Explore our curated selection of featured Small Language Model projects
               below.
               <Link href="/browse" className="inline-link">
                 {" "}
-                Browse all models →
+                Browse all projects →
               </Link>
             </p>
             <div className="search-container">
@@ -244,7 +244,7 @@ export default function Home() {
             <div className="results-container">
               {filteredModels.length === 0 ? (
                 <p className="no-results">
-                  No models found matching your search.
+                  No projects found matching your search.
                 </p>
               ) : (
                 filteredModels.map((model, index) => (

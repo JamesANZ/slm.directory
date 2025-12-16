@@ -90,7 +90,7 @@ export default function Submit() {
         type: "success",
         text: formData.featured
           ? "Submission received! You'll be redirected to complete payment for featured listing."
-          : "Submission received successfully! Your model will be reviewed and displayed soon.",
+          : "Submission received successfully! Your project will be reviewed and displayed soon.",
       });
 
       // Reset form
@@ -126,7 +126,7 @@ export default function Submit() {
     return (
       <>
         <Head>
-          <title>Submit a Model - SLM Directory</title>
+          <title>Submit a Project - SLM Directory</title>
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1.0"
@@ -149,16 +149,16 @@ export default function Submit() {
   return (
     <>
       <Head>
-        <title>Submit a Model - SLM Directory</title>
+        <title>Submit a Project - SLM Directory</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </Head>
       <Header />
       <div className="container">
         <div className="page-header">
-          <h1>Submit a Model</h1>
+          <h1>Submit a Project</h1>
           <p className="tagline">
-            Share your Small Language Model with the community
+            Share your Small Language Model project with the community
           </p>
           <nav className="main-nav">
             <Link href="/" className="nav-link">
@@ -170,11 +170,11 @@ export default function Submit() {
         <main>
           <form onSubmit={handleSubmit} className="submit-form">
             <div className="form-section">
-              <h2>Model Information</h2>
+              <h2>Project Information</h2>
 
               <div className="form-group">
                 <label htmlFor="name">
-                  Model Name <span className="required">*</span>
+                  Project Name <span className="required">*</span>
                 </label>
                 <input
                   type="text"
@@ -200,7 +200,7 @@ export default function Submit() {
                   required
                   maxLength={2000}
                   rows={5}
-                  placeholder="Describe your model in plain English. What makes it special? What use cases is it good for?"
+                  placeholder="Describe your project in plain English. What makes it special? What use cases is it good for?"
                 />
                 <small className="char-count">
                   {formData.description.length}/2000 characters
@@ -314,8 +314,8 @@ export default function Submit() {
                     <div className="option-content">
                       <span className="option-title">Standard (Free)</span>
                       <span className="option-description">
-                        Get your model listed in our directory and reach
-                        developers looking for small language models.
+                        Get your project listed in our directory and reach
+                        developers looking for small language model projects.
                       </span>
                     </div>
                   </label>
@@ -355,7 +355,7 @@ export default function Submit() {
                 className="submit-btn"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Submitting..." : "Submit Model"}
+                {isSubmitting ? "Submitting..." : "Submit Project"}
               </button>
             </div>
           </form>

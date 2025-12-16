@@ -32,7 +32,7 @@ export default function Header() {
         </button>
         <nav className={`header-nav ${isMenuOpen ? "nav-open" : ""}`}>
           <Link href="/submit" className="nav-link" onClick={closeMenu}>
-            Submit a Model
+            Submit a Project
           </Link>
           {status === "loading" ? (
             <span className="auth-loading">Loading...</span>

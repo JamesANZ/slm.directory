@@ -34,6 +34,9 @@ export default function Header() {
           <Link href="/submit" className="nav-link" onClick={closeMenu}>
             Submit a Project
           </Link>
+          <Link href="/careers" className="nav-link" onClick={closeMenu}>
+            Careers
+          </Link>
           {status === "loading" ? (
             <span className="auth-loading">Loading...</span>
           ) : session ? (

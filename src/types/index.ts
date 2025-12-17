@@ -49,6 +49,43 @@ export interface SubmitRequest {
   featured: boolean;
 }
 
+export interface IJob {
+  _id?: Types.ObjectId;
+  userEmail: string;
+  jobTitle: string;
+  companyName: string;
+  location: string;
+  jobType: "Full-time" | "Part-time" | "Contract" | "Internship" | "Other";
+  description: string;
+  requirements?: string;
+  applicationLink: string;
+  salaryRange?: string;
+  experienceLevel?: "Entry" | "Mid" | "Senior" | "Executive";
+  category?: string;
+  featured: boolean;
+  paymentStatus: "none" | "active" | "past_due" | "canceled";
+  stripeSubscriptionId?: string;
+  status: "pending" | "approved" | "rejected";
+  createdAt: Date;
+  approvedAt?: Date;
+  rejectedAt?: Date;
+}
+
+export interface PostJobRequest {
+  userEmail: string;
+  jobTitle: string;
+  companyName: string;
+  location: string;
+  jobType: "Full-time" | "Part-time" | "Contract" | "Internship" | "Other";
+  description: string;
+  requirements?: string;
+  applicationLink: string;
+  salaryRange?: string;
+  experienceLevel?: "Entry" | "Mid" | "Senior" | "Executive";
+  category?: string;
+  featured: boolean;
+}
+
 // Re-export Stripe types
 export type {
   StripeCheckoutSessionRequest,

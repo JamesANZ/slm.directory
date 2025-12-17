@@ -143,11 +143,11 @@ export default function Home() {
       <div className="container">
         <main>
           <section className="hero">
-            <h2>Find the right SLM for you</h2>
+            <h2>Explore Small Language Models (SLMs)</h2>
             <p className="intro">
-              SLM Directory translates AI tech jargon into plain English.
-              Discover the perfect small language model project for your needs
-              without wading through technical documentation.
+              SLM Directory helps you discover Small Language Models, explain
+              and list your own SLM in plain English, and explore jobs in the
+              SLM ecosystem.
             </p>
             <div className="email-signup">
               {showForm ? (
@@ -213,6 +213,10 @@ export default function Home() {
               <p>
                 <strong>Cost-Effective:</strong> No cloud API fees or expensive
                 GPU infrastructure required.
+              </p>
+              <p>
+                <strong>Specialised:</strong> SLMs can be fine tuned for a
+                specific use case, generating more accurate results.
               </p>
               <p>
                 <strong>Additional Benefits:</strong> Faster inference, offline

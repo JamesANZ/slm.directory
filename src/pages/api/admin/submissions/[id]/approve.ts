@@ -3,6 +3,7 @@ import { connectDatabase } from "../../../../../lib/database";
 import { Submission } from "../../../../../lib/models/Submission";
 import { adminAuth } from "../../../../../lib/middleware/auth";
 import mongoose from "mongoose";
+import { invalidateModelsCache } from "../../../../../lib/cache";
 
 export default async function handler(
   req: NextApiRequest,
@@ -42,6 +43,9 @@ export default async function handler(
       submission.status = "approved";
       submission.approvedAt = new Date();
       await submission.save();
+
+      // Invalidate models cache after approving a submission
+      await invalidateModelsCache();
 
       res.json({ message: "Submission approved", submission });
     } catch (error) {

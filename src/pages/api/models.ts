@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { connectDatabase } from "../../lib/database";
 import { Submission } from "../../lib/models/Submission";
+import { get, set, CACHE_KEYS } from "../../lib/cache";
 
 export default async function handler(
   req: NextApiRequest,
@@ -11,6 +12,13 @@ export default async function handler(
   }
 
   try {
+    // Check cache first
+    const cachedModels = await get<any[]>(CACHE_KEYS.MODELS_APPROVED);
+    if (cachedModels) {
+      return res.json(cachedModels);
+    }
+
+    // Cache miss - fetch from MongoDB
     await connectDatabase();
 
     // Fetch approved submissions from MongoDB
@@ -36,6 +44,9 @@ export default async function handler(
         sub.featured &&
         (sub.paymentStatus === "active" || sub.paymentStatus === "none"),
     }));
+
+    // Cache the result (15 minutes TTL by default)
+    await set(CACHE_KEYS.MODELS_APPROVED, models);
 
     res.json(models);
   } catch (error) {

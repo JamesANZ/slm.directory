@@ -4,6 +4,7 @@ import { Job } from "../../../lib/models/Job";
 import { validateJob } from "../../../lib/utils/job-validation";
 import { requireAuth, getSession } from "../../../lib/utils/auth";
 import { PostJobRequest } from "../../../types";
+import { invalidateJobsCache } from "../../../lib/cache";
 
 export default async function handler(
   req: NextApiRequest,
@@ -115,6 +116,9 @@ export default async function handler(
       // If user wants to change featured status, they should create a new listing
 
       await job.save();
+
+      // Invalidate jobs cache after updating a job
+      await invalidateJobsCache();
 
       res.json({
         message: "Job updated successfully",

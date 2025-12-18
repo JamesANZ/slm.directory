@@ -4,6 +4,7 @@ import { connectDatabase } from "../../../lib/database";
 import { Submission } from "../../../lib/models/Submission";
 import { Job } from "../../../lib/models/Job";
 import mongoose from "mongoose";
+import { invalidateModelsCache, invalidateJobsCache } from "../../../lib/cache";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
   apiVersion: "2023-10-16",
@@ -79,6 +80,7 @@ export default async function handler(
           job.paymentStatus = "active";
           job.featured = true;
           await job.save();
+          await invalidateJobsCache();
           console.log(`Updated job ${jobId} after checkout completion`);
           break;
         }
@@ -105,6 +107,7 @@ export default async function handler(
           submission.paymentStatus = "active";
           submission.featured = true;
           await submission.save();
+          await invalidateModelsCache();
           console.log(
             `Updated submission ${submissionId} after checkout completion`,
           );
@@ -130,6 +133,7 @@ export default async function handler(
             subscription.status === "active" ? "active" : "past_due";
           job.featured = subscription.status === "active";
           await job.save();
+          await invalidateJobsCache();
           console.log(
             `Updated job ${job._id} for subscription ${subscription.id}`,
           );
@@ -144,6 +148,7 @@ export default async function handler(
               subscription.status === "active" ? "active" : "past_due";
             submission.featured = subscription.status === "active";
             await submission.save();
+            await invalidateModelsCache();
             console.log(
               `Updated submission ${submission._id} for subscription ${subscription.id}`,
             );
@@ -166,6 +171,7 @@ export default async function handler(
           job.paymentStatus = "canceled";
           job.featured = false;
           await job.save();
+          await invalidateJobsCache();
           console.log(`Canceled subscription for job ${job._id}`);
         } else {
           const submission = await Submission.findOne({
@@ -176,6 +182,7 @@ export default async function handler(
             submission.paymentStatus = "canceled";
             submission.featured = false;
             await submission.save();
+            await invalidateModelsCache();
             console.log(
               `Canceled subscription for submission ${submission._id}`,
             );
@@ -204,6 +211,7 @@ export default async function handler(
           job.paymentStatus = "past_due";
           job.featured = false;
           await job.save();
+          await invalidateJobsCache();
           console.log(`Marked job ${job._id} as past_due`);
         } else {
           const submission = await Submission.findOne({
@@ -213,6 +221,7 @@ export default async function handler(
             submission.paymentStatus = "past_due";
             submission.featured = false;
             await submission.save();
+            await invalidateModelsCache();
             console.log(`Marked submission ${submission._id} as past_due`);
           } else {
             console.warn(
@@ -241,6 +250,7 @@ export default async function handler(
           job.paymentStatus = "active";
           job.featured = true;
           await job.save();
+          await invalidateJobsCache();
           console.log(`Marked job ${job._id} as active`);
         } else {
           const submission = await Submission.findOne({
@@ -250,6 +260,7 @@ export default async function handler(
             submission.paymentStatus = "active";
             submission.featured = true;
             await submission.save();
+            await invalidateModelsCache();
             console.log(`Marked submission ${submission._id} as active`);
           } else {
             console.warn(

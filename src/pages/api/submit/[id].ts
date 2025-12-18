@@ -4,6 +4,7 @@ import { Submission } from "../../../lib/models/Submission";
 import { validateSubmission } from "../../../lib/utils/validation";
 import { requireAuth, getSession } from "../../../lib/utils/auth";
 import { SubmitRequest } from "../../../types";
+import { invalidateModelsCache } from "../../../lib/cache";
 
 export default async function handler(
   req: NextApiRequest,
@@ -103,6 +104,9 @@ export default async function handler(
       // If user wants to change featured status, they should create a new listing
 
       await submission.save();
+
+      // Invalidate models cache after updating a submission
+      await invalidateModelsCache();
 
       res.json({
         message: "Submission updated successfully",

@@ -4,6 +4,7 @@ import { Job } from "../../lib/models/Job";
 import { validateJob } from "../../lib/utils/job-validation";
 import { requireAuth, getSession } from "../../lib/utils/auth";
 import { PostJobRequest } from "../../types";
+import { get, set, invalidateJobsCache, CACHE_KEYS } from "../../lib/cache";
 
 export default async function handler(
   req: NextApiRequest,
@@ -74,6 +75,9 @@ export default async function handler(
 
       await job.save();
 
+      // Invalidate jobs cache after creating a new job
+      await invalidateJobsCache();
+
       res.status(201).json({
         message: "Job posting created successfully",
         jobId: job._id,
@@ -85,6 +89,13 @@ export default async function handler(
     }
   } else if (req.method === "GET") {
     try {
+      // Check cache first
+      const cachedJobs = await get<any[]>(CACHE_KEYS.JOBS_APPROVED);
+      if (cachedJobs) {
+        return res.json(cachedJobs);
+      }
+
+      // Cache miss - fetch from MongoDB
       await connectDatabase();
 
       // Fetch approved jobs from MongoDB
@@ -114,6 +125,9 @@ export default async function handler(
           (job.paymentStatus === "active" || job.paymentStatus === "none"),
         createdAt: job.createdAt,
       }));
+
+      // Cache the result (15 minutes TTL by default)
+      await set(CACHE_KEYS.JOBS_APPROVED, jobsList);
 
       res.json(jobsList);
     } catch (error) {

@@ -3,6 +3,7 @@ import { connectDatabase } from "../../../../../lib/database";
 import { Submission } from "../../../../../lib/models/Submission";
 import { adminAuth } from "../../../../../lib/middleware/auth";
 import mongoose from "mongoose";
+import { invalidateModelsCache } from "../../../../../lib/cache";
 
 export default async function handler(
   req: NextApiRequest,
@@ -39,9 +40,17 @@ export default async function handler(
           .json({ error: "Submission is already rejected" });
       }
 
+      // Check if submission was previously approved (needs cache invalidation)
+      const wasApproved = submission.status === "approved";
+
       submission.status = "rejected";
       submission.rejectedAt = new Date();
       await submission.save();
+
+      // Invalidate models cache if submission was previously approved
+      if (wasApproved) {
+        await invalidateModelsCache();
+      }
 
       res.json({ message: "Submission rejected", submission });
     } catch (error) {

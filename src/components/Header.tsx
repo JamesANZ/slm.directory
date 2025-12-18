@@ -31,6 +31,9 @@ export default function Header() {
           <span className="hamburger-line"></span>
         </button>
         <nav className={`header-nav ${isMenuOpen ? "nav-open" : ""}`}>
+          <Link href="/browse" className="nav-link" onClick={closeMenu}>
+            Browse
+          </Link>
           <Link href="/submit" className="nav-link" onClick={closeMenu}>
             Submit a Project
           </Link>

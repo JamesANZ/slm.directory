@@ -27,6 +27,8 @@ export default function Careers() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterJobType, setFilterJobType] = useState<string>("");
   const [filterLocation, setFilterLocation] = useState<string>("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 20;
 
   useEffect(() => {
     loadJobs();
@@ -37,6 +39,10 @@ export default function Careers() {
       loadUserJobs();
     }
   }, [session]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, filterJobType, filterLocation]);
 
   const loadJobs = async () => {
     try {
@@ -81,6 +87,12 @@ export default function Careers() {
 
     return matchesSearch && matchesJobType && matchesLocation;
   });
+
+  const totalPages = Math.ceil(filteredJobs.length / itemsPerPage);
+  const paginatedJobs = filteredJobs.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage,
+  );
 
   const uniqueJobTypes = Array.from(
     new Set(allJobs.map((job) => job.jobType)),
@@ -173,83 +185,116 @@ export default function Careers() {
                   No jobs found matching your search criteria.
                 </p>
               ) : (
-                filteredJobs.map((job) => (
-                  <div
-                    key={job._id}
-                    className={`model-card ${job.featured ? "featured" : ""}`}
-                  >
-                    {job.featured && (
-                      <span className="featured-badge">⭐ FEATURED</span>
-                    )}
-                    <h3 className="model-name">{job.jobTitle}</h3>
-                    <p className="model-creator">
-                      {job.companyName} • {job.location} • {job.jobType}
-                    </p>
-                    {job.salaryRange && (
-                      <p style={{ marginTop: "0.5rem", fontWeight: "bold" }}>
-                        {job.salaryRange}
-                      </p>
-                    )}
-                    {job.experienceLevel && (
-                      <p style={{ marginTop: "0.25rem", fontSize: "0.9rem" }}>
-                        Experience: {job.experienceLevel}
-                      </p>
-                    )}
-                    {job.category && (
-                      <p style={{ marginTop: "0.25rem", fontSize: "0.9rem" }}>
-                        Category: {job.category}
-                      </p>
-                    )}
-                    <p className="model-description">{job.description}</p>
-                    {job.requirements && (
-                      <div style={{ marginTop: "1rem" }}>
-                        <strong>Requirements:</strong>
-                        <p style={{ marginTop: "0.5rem" }}>
-                          {job.requirements}
-                        </p>
-                      </div>
-                    )}
+                <>
+                  <div className="results-count">
+                    Showing {paginatedJobs.length} of {filteredJobs.length}{" "}
+                    {filteredJobs.length === 1 ? "job" : "jobs"}
+                  </div>
+                  {paginatedJobs.map((job) => (
                     <div
-                      style={{
-                        marginTop: "1rem",
-                        display: "flex",
-                        gap: "1rem",
-                        alignItems: "center",
-                      }}
+                      key={job._id}
+                      className={`model-card ${job.featured ? "featured" : ""}`}
                     >
-                      <a
-                        href={
-                          job.applicationLink.startsWith("http")
-                            ? job.applicationLink
-                            : `mailto:${job.applicationLink}`
-                        }
-                        target={
-                          job.applicationLink.startsWith("http")
-                            ? "_blank"
-                            : undefined
-                        }
-                        rel={
-                          job.applicationLink.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        className="model-link"
-                        style={{ display: "inline-block" }}
+                      {job.featured && (
+                        <span className="featured-badge">⭐ FEATURED</span>
+                      )}
+                      <h3 className="model-name">{job.jobTitle}</h3>
+                      <p className="model-creator">
+                        {job.companyName} • {job.location} • {job.jobType}
+                      </p>
+                      {job.salaryRange && (
+                        <p style={{ marginTop: "0.5rem", fontWeight: "bold" }}>
+                          {job.salaryRange}
+                        </p>
+                      )}
+                      {job.experienceLevel && (
+                        <p style={{ marginTop: "0.25rem", fontSize: "0.9rem" }}>
+                          Experience: {job.experienceLevel}
+                        </p>
+                      )}
+                      {job.category && (
+                        <p style={{ marginTop: "0.25rem", fontSize: "0.9rem" }}>
+                          Category: {job.category}
+                        </p>
+                      )}
+                      <p className="model-description">{job.description}</p>
+                      {job.requirements && (
+                        <div style={{ marginTop: "1rem" }}>
+                          <strong>Requirements:</strong>
+                          <p style={{ marginTop: "0.5rem" }}>
+                            {job.requirements}
+                          </p>
+                        </div>
+                      )}
+                      <div
+                        style={{
+                          marginTop: "1rem",
+                          display: "flex",
+                          gap: "1rem",
+                          alignItems: "center",
+                        }}
                       >
-                        Apply Now →
-                      </a>
-                      {session?.user && userJobIds.has(job._id) && (
-                        <Link
-                          href={`/edit-job/${job._id}`}
+                        <a
+                          href={
+                            job.applicationLink.startsWith("http")
+                              ? job.applicationLink
+                              : `mailto:${job.applicationLink}`
+                          }
+                          target={
+                            job.applicationLink.startsWith("http")
+                              ? "_blank"
+                              : undefined
+                          }
+                          rel={
+                            job.applicationLink.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
                           className="model-link"
                           style={{ display: "inline-block" }}
                         >
-                          Edit →
-                        </Link>
-                      )}
+                          Apply Now →
+                        </a>
+                        {session?.user && userJobIds.has(job._id) && (
+                          <Link
+                            href={`/edit-job/${job._id}`}
+                            className="model-link"
+                            style={{ display: "inline-block" }}
+                          >
+                            Edit →
+                          </Link>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))
+                  ))}
+                  {totalPages > 1 && (
+                    <div className="pagination">
+                      <button
+                        className="pagination-button"
+                        onClick={() =>
+                          setCurrentPage((prev) => Math.max(1, prev - 1))
+                        }
+                        disabled={currentPage === 1}
+                      >
+                        Previous
+                      </button>
+                      <span className="pagination-info">
+                        Page {currentPage} of {totalPages}
+                      </span>
+                      <button
+                        className="pagination-button"
+                        onClick={() =>
+                          setCurrentPage((prev) =>
+                            Math.min(totalPages, prev + 1),
+                          )
+                        }
+                        disabled={currentPage === totalPages}
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </section>

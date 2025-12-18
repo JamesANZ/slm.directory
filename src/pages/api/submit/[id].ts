@@ -35,14 +35,17 @@ export default async function handler(
 
     if (req.method === "GET") {
       // Get a single submission
-      const submission = await Submission.findById(id).lean() as any;
+      const submission = (await Submission.findById(id).lean()) as any;
 
       if (!submission) {
         return res.status(404).json({ error: "Submission not found" });
       }
 
       // Check ownership
-      if (submission.userEmail && submission.userEmail.toLowerCase() !== userEmail) {
+      if (
+        submission.userEmail &&
+        submission.userEmail.toLowerCase() !== userEmail
+      ) {
         return res.status(403).json({ error: "Access denied" });
       }
 

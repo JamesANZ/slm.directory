@@ -35,7 +35,7 @@ export default async function handler(
 
     if (req.method === "GET") {
       // Get a single job
-      const job = await Job.findById(id).lean() as any;
+      const job = (await Job.findById(id).lean()) as any;
 
       if (!job) {
         return res.status(404).json({ error: "Job not found" });

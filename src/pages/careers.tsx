@@ -142,16 +142,10 @@ export default function Careers() {
               />
             </div>
 
-            <div className="filters-container" style={{ marginTop: "1rem" }}>
+            <div className="filters-container">
               <select
                 value={filterJobType}
                 onChange={(e) => setFilterJobType(e.target.value)}
-                style={{
-                  padding: "0.5rem",
-                  marginRight: "1rem",
-                  borderRadius: "4px",
-                  border: "1px solid #ccc",
-                }}
               >
                 <option value="">All Job Types</option>
                 {uniqueJobTypes.map((type) => (
@@ -164,11 +158,6 @@ export default function Careers() {
               <select
                 value={filterLocation}
                 onChange={(e) => setFilterLocation(e.target.value)}
-                style={{
-                  padding: "0.5rem",
-                  borderRadius: "4px",
-                  border: "1px solid #ccc",
-                }}
               >
                 <option value="">All Locations</option>
                 {uniqueLocations.map((location) => (
@@ -179,7 +168,7 @@ export default function Careers() {
               </select>
             </div>
 
-            <div className="results-container" style={{ marginTop: "2rem" }}>
+            <div className="results-container">
               {filteredJobs.length === 0 ? (
                 <p className="no-results">
                   No jobs found matching your search criteria.

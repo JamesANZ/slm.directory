@@ -28,7 +28,7 @@ export default function Careers() {
   const [filterJobType, setFilterJobType] = useState<string>("");
   const [filterLocation, setFilterLocation] = useState<string>("");
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 20;
+  const itemsPerPage = 10;
 
   useEffect(() => {
     loadJobs();

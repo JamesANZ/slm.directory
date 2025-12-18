@@ -11,7 +11,7 @@ export default function Browse() {
   const [userProjectIds, setUserProjectIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 20;
+  const itemsPerPage = 10;
 
   useEffect(() => {
     loadModels();

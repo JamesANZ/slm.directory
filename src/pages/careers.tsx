@@ -56,7 +56,7 @@ export default function Careers() {
       const response = await fetch("/api/jobs/my");
       if (response.ok) {
         const userJobs = await response.json();
-        const ids = new Set(userJobs.map((job: Job) => job._id));
+        const ids = new Set<string>(userJobs.map((job: Job) => job._id));
         setUserJobIds(ids);
       }
     } catch (error) {

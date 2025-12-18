@@ -35,14 +35,14 @@ export default async function handler(
 
     if (req.method === "GET") {
       // Get a single job
-      const job = await Job.findById(id).lean();
+      const job = await Job.findById(id).lean() as any;
 
       if (!job) {
         return res.status(404).json({ error: "Job not found" });
       }
 
       // Check ownership
-      if (job.userEmail.toLowerCase() !== userEmail) {
+      if (job.userEmail && job.userEmail.toLowerCase() !== userEmail) {
         return res.status(403).json({ error: "Access denied" });
       }
 

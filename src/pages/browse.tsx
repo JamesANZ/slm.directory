@@ -39,7 +39,7 @@ export default function Browse() {
       const response = await fetch("/api/submit/my");
       if (response.ok) {
         const userProjects = await response.json();
-        const ids = new Set(
+        const ids = new Set<string>(
           userProjects.map((project: { _id: string }) => project._id),
         );
         setUserProjectIds(ids);

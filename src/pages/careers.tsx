@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../components/Header";
@@ -20,7 +21,9 @@ interface Job {
 }
 
 export default function Careers() {
+  const { data: session } = useSession();
   const [allJobs, setAllJobs] = useState<Job[]>([]);
+  const [userJobIds, setUserJobIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState("");
   const [filterJobType, setFilterJobType] = useState<string>("");
   const [filterLocation, setFilterLocation] = useState<string>("");
@@ -28,6 +31,12 @@ export default function Careers() {
   useEffect(() => {
     loadJobs();
   }, []);
+
+  useEffect(() => {
+    if (session?.user) {
+      loadUserJobs();
+    }
+  }, [session]);
 
   const loadJobs = async () => {
     try {
@@ -39,6 +48,19 @@ export default function Careers() {
       setAllJobs(jobs);
     } catch (error) {
       console.error("Error loading jobs:", error);
+    }
+  };
+
+  const loadUserJobs = async () => {
+    try {
+      const response = await fetch("/api/jobs/my");
+      if (response.ok) {
+        const userJobs = await response.json();
+        const ids = new Set(userJobs.map((job: Job) => job._id));
+        setUserJobIds(ids);
+      }
+    } catch (error) {
+      console.error("Error loading user jobs:", error);
     }
   };
 
@@ -187,27 +209,45 @@ export default function Careers() {
                         </p>
                       </div>
                     )}
-                    <a
-                      href={
-                        job.applicationLink.startsWith("http")
-                          ? job.applicationLink
-                          : `mailto:${job.applicationLink}`
-                      }
-                      target={
-                        job.applicationLink.startsWith("http")
-                          ? "_blank"
-                          : undefined
-                      }
-                      rel={
-                        job.applicationLink.startsWith("http")
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      className="model-link"
-                      style={{ marginTop: "1rem", display: "inline-block" }}
+                    <div
+                      style={{
+                        marginTop: "1rem",
+                        display: "flex",
+                        gap: "1rem",
+                        alignItems: "center",
+                      }}
                     >
-                      Apply Now →
-                    </a>
+                      <a
+                        href={
+                          job.applicationLink.startsWith("http")
+                            ? job.applicationLink
+                            : `mailto:${job.applicationLink}`
+                        }
+                        target={
+                          job.applicationLink.startsWith("http")
+                            ? "_blank"
+                            : undefined
+                        }
+                        rel={
+                          job.applicationLink.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="model-link"
+                        style={{ display: "inline-block" }}
+                      >
+                        Apply Now →
+                      </a>
+                      {session?.user && userJobIds.has(job._id) && (
+                        <Link
+                          href={`/edit-job/${job._id}`}
+                          className="model-link"
+                          style={{ display: "inline-block" }}
+                        >
+                          Edit →
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 ))
               )}

@@ -1,16 +1,25 @@
 import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../components/Header";
 import { IModel } from "../types";
 
 export default function Browse() {
+  const { data: session } = useSession();
   const [allModels, setAllModels] = useState<IModel[]>([]);
+  const [userProjectIds, setUserProjectIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     loadModels();
   }, []);
+
+  useEffect(() => {
+    if (session?.user) {
+      loadUserProjects();
+    }
+  }, [session]);
 
   const loadModels = async () => {
     try {
@@ -22,6 +31,21 @@ export default function Browse() {
       setAllModels(models);
     } catch (error) {
       console.error("Error loading models:", error);
+    }
+  };
+
+  const loadUserProjects = async () => {
+    try {
+      const response = await fetch("/api/submit/my");
+      if (response.ok) {
+        const userProjects = await response.json();
+        const ids = new Set(
+          userProjects.map((project: { _id: string }) => project._id),
+        );
+        setUserProjectIds(ids);
+      }
+    } catch (error) {
+      console.error("Error loading user projects:", error);
     }
   };
 
@@ -117,7 +141,7 @@ export default function Browse() {
               ) : (
                 filteredModels.map((model, index) => (
                   <div
-                    key={index}
+                    key={model._id || index}
                     className={`model-card ${model.featured ? "featured" : ""}`}
                   >
                     {model.featured && (
@@ -137,14 +161,32 @@ export default function Browse() {
                         <strong>Disk Space:</strong> {model.diskSpace}
                       </span>
                     </div>
-                    <a
-                      href={model.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="model-link"
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "1rem",
+                        alignItems: "center",
+                      }}
                     >
-                      View on HuggingFace →
-                    </a>
+                      <a
+                        href={model.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="model-link"
+                      >
+                        View on HuggingFace →
+                      </a>
+                      {session?.user &&
+                        model._id &&
+                        userProjectIds.has(model._id) && (
+                          <Link
+                            href={`/edit-project/${model._id}`}
+                            className="model-link"
+                          >
+                            Edit →
+                          </Link>
+                        )}
+                    </div>
                   </div>
                 ))
               )}

@@ -27,6 +27,7 @@ export interface IUser {
 }
 
 export interface IModel {
+  _id?: string;
   name: string;
   description: string;
   link: string;

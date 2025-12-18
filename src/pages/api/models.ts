@@ -24,6 +24,7 @@ export default async function handler(
     // Transform to match IModel interface
     // Only show as featured if both featured flag is true AND payment status is active (or none for seed data)
     const models = submissions.map((sub: any) => ({
+      _id: sub._id.toString(),
       name: sub.name,
       description: sub.description,
       link: sub.link,

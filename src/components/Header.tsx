@@ -43,6 +43,11 @@ export default function Header() {
           <Link href="/resources" className="nav-link" onClick={closeMenu}>
             Resources
           </Link>
+          {session && (
+            <Link href="/my-listings" className="nav-link" onClick={closeMenu}>
+              My Listings
+            </Link>
+          )}
           {status === "loading" ? (
             <span className="auth-loading">Loading...</span>
           ) : session ? (

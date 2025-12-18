@@ -106,14 +106,6 @@ export default function Browse() {
       <Header />
       <div className="container">
         <div className="page-header">
-          <p className="tagline">
-            Small Language Model Projects, Explained in Plain English
-          </p>
-          <nav className="main-nav">
-            <Link href="/" className="nav-link">
-              ← Home
-            </Link>
-          </nav>
         </div>
 
         <main>

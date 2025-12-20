@@ -44,6 +44,22 @@ export default function Submit() {
     }
   }, [session]);
 
+  // Handle Stripe callback
+  useEffect(() => {
+    const { success, canceled, session_id } = router.query;
+    if (success === "true" && session_id) {
+      setMessage({
+        type: "success",
+        text: "Payment successful! Your project is now featured.",
+      });
+    } else if (canceled === "true") {
+      setMessage({
+        type: "error",
+        text: "Payment was canceled. Your submission has been received but is not featured.",
+      });
+    }
+  }, [router.query]);
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
@@ -106,10 +122,43 @@ export default function Submit() {
         featured: false,
       });
 
-      // If featured, redirect to payment (when implemented)
+      // If featured, redirect to payment
       if (formData.featured && data.requiresPayment) {
-        // TODO: Redirect to Stripe checkout when payment is implemented
-        // router.push(`/checkout?submissionId=${data.submissionId}`);
+        try {
+          const checkoutResponse = await fetch(
+            "/api/stripe/create-checkout-session",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                submissionId: data.submissionId,
+                userEmail: session?.user?.email,
+              }),
+            },
+          );
+
+          const checkoutData = await checkoutResponse.json();
+
+          if (!checkoutResponse.ok) {
+            throw new Error(
+              checkoutData.error || "Failed to create checkout session",
+            );
+          }
+
+          if (checkoutData.url) {
+            window.location.href = checkoutData.url;
+            return;
+          }
+        } catch (error: any) {
+          setMessage({
+            type: "error",
+            text:
+              error.message ||
+              "Failed to redirect to payment. Your submission has been received but is not featured.",
+          });
+        }
       }
     } catch (error: any) {
       setMessage({

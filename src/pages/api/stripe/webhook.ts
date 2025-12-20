@@ -1,10 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import Stripe from "stripe";
-import { connectDatabase } from "../../../lib/database";
-import { Submission } from "../../../lib/models/Submission";
-import { Job } from "../../../lib/models/Job";
+import { connectDatabase } from "@/src/lib/database";
+import { Submission } from "@/src/lib/models/Submission";
+import { Job } from "@/src/lib/models/Job";
 import mongoose from "mongoose";
-import { invalidateModelsCache, invalidateJobsCache } from "../../../lib/cache";
+import { invalidateModelsCache, invalidateJobsCache } from "@/src/lib/cache";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
   apiVersion: "2023-10-16",
@@ -123,19 +123,21 @@ export default async function handler(
       case "customer.subscription.created":
       case "customer.subscription.updated": {
         const subscription = event.data.object as Stripe.Subscription;
+        // Only active subscriptions should have featured = true
+        const isActive = subscription.status === "active";
+
         // Find job by subscription ID first
         const job = await Job.findOne({
           stripeSubscriptionId: subscription.id,
         });
 
         if (job) {
-          job.paymentStatus =
-            subscription.status === "active" ? "active" : "past_due";
-          job.featured = subscription.status === "active";
+          job.paymentStatus = isActive ? "active" : "past_due";
+          job.featured = isActive; // Explicitly set to false for non-active statuses
           await job.save();
           await invalidateJobsCache();
           console.log(
-            `Updated job ${job._id} for subscription ${subscription.id}`,
+            `Updated job ${job._id} for subscription ${subscription.id} - status: ${subscription.status}, featured: ${job.featured}`,
           );
         } else {
           // Find submission by subscription ID
@@ -144,13 +146,12 @@ export default async function handler(
           });
 
           if (submission) {
-            submission.paymentStatus =
-              subscription.status === "active" ? "active" : "past_due";
-            submission.featured = subscription.status === "active";
+            submission.paymentStatus = isActive ? "active" : "past_due";
+            submission.featured = isActive; // Explicitly set to false for non-active statuses
             await submission.save();
             await invalidateModelsCache();
             console.log(
-              `Updated submission ${submission._id} for subscription ${subscription.id}`,
+              `Updated submission ${submission._id} for subscription ${subscription.id} - status: ${subscription.status}, featured: ${submission.featured}`,
             );
           } else {
             console.warn(

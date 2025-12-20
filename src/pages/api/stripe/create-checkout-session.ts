@@ -39,14 +39,25 @@ export default async function handler(
       }
     }
 
-    // Verify submission exists and is pending
+    // Verify submission exists and is valid for checkout
     const submission = await Submission.findById(submissionId);
     if (!submission) {
       return res.status(404).json({ error: "Submission not found" });
     }
 
-    if (submission.status !== "pending") {
-      return res.status(400).json({ error: "Submission is not pending" });
+    // Allow checkout for approved submissions that are featured but haven't paid yet
+    // or for pending submissions
+    if (submission.status !== "pending" && submission.status !== "approved") {
+      return res
+        .status(400)
+        .json({ error: "Submission status is invalid for checkout" });
+    }
+
+    // Only allow checkout if submission is featured and doesn't have active payment
+    if (!submission.featured) {
+      return res
+        .status(400)
+        .json({ error: "Submission is not marked as featured" });
     }
 
     // Check if submission already has an active subscription

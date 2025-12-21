@@ -70,6 +70,63 @@ export default function MyListings() {
     }
   };
 
+  const handleDeleteJob = async (jobId: string, jobTitle: string) => {
+    if (
+      !confirm(
+        `Are you sure you want to delete "${jobTitle}"? This action cannot be undone.`,
+      )
+    ) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/jobs/${jobId}`, {
+        method: "DELETE",
+      });
+
+      if (response.ok) {
+        // Refresh the listings
+        await loadListings();
+      } else {
+        const error = await response.json();
+        alert(`Failed to delete job: ${error.error || "Unknown error"}`);
+      }
+    } catch (error) {
+      console.error("Error deleting job:", error);
+      alert("Failed to delete job. Please try again.");
+    }
+  };
+
+  const handleDeleteProject = async (
+    projectId: string,
+    projectName: string,
+  ) => {
+    if (
+      !confirm(
+        `Are you sure you want to delete "${projectName}"? This action cannot be undone.`,
+      )
+    ) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/submit/${projectId}`, {
+        method: "DELETE",
+      });
+
+      if (response.ok) {
+        // Refresh the listings
+        await loadListings();
+      } else {
+        const error = await response.json();
+        alert(`Failed to delete project: ${error.error || "Unknown error"}`);
+      }
+    } catch (error) {
+      console.error("Error deleting project:", error);
+      alert("Failed to delete project. Please try again.");
+    }
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
@@ -195,13 +252,36 @@ export default function MyListings() {
                     <p style={{ fontSize: "0.875rem", color: "#666" }}>
                       Posted: {formatDate(job.createdAt)}
                     </p>
-                    <Link
-                      href={`/edit-job/${job._id}`}
-                      className="model-link"
-                      style={{ marginTop: "1rem", display: "inline-block" }}
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "1rem",
+                        marginTop: "1rem",
+                        alignItems: "center",
+                      }}
                     >
-                      Edit Job →
-                    </Link>
+                      <Link
+                        href={`/edit-job/${job._id}`}
+                        className="model-link"
+                        style={{ display: "inline-block" }}
+                      >
+                        Edit Job →
+                      </Link>
+                      <button
+                        onClick={() => handleDeleteJob(job._id, job.jobTitle)}
+                        style={{
+                          background: "none",
+                          border: "none",
+                          color: "#dc3545",
+                          cursor: "pointer",
+                          fontSize: "0.875rem",
+                          textDecoration: "underline",
+                          padding: 0,
+                        }}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -244,13 +324,38 @@ export default function MyListings() {
                     <p style={{ fontSize: "0.875rem", color: "#666" }}>
                       Submitted: {formatDate(project.createdAt)}
                     </p>
-                    <Link
-                      href={`/edit-project/${project._id}`}
-                      className="model-link"
-                      style={{ marginTop: "1rem", display: "inline-block" }}
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: "1rem",
+                        marginTop: "1rem",
+                        alignItems: "center",
+                      }}
                     >
-                      Edit Project →
-                    </Link>
+                      <Link
+                        href={`/edit-project/${project._id}`}
+                        className="model-link"
+                        style={{ display: "inline-block" }}
+                      >
+                        Edit Project →
+                      </Link>
+                      <button
+                        onClick={() =>
+                          handleDeleteProject(project._id, project.name)
+                        }
+                        style={{
+                          background: "none",
+                          border: "none",
+                          color: "#dc3545",
+                          cursor: "pointer",
+                          fontSize: "0.875rem",
+                          textDecoration: "underline",
+                          padding: 0,
+                        }}
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

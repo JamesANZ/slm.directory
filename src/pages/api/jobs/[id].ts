@@ -124,6 +124,28 @@ export default async function handler(
         message: "Job updated successfully",
         jobId: job._id,
       });
+    } else if (req.method === "DELETE") {
+      // Delete a job
+      const job = await Job.findById(id);
+
+      if (!job) {
+        return res.status(404).json({ error: "Job not found" });
+      }
+
+      // Check ownership
+      if (job.userEmail.toLowerCase() !== userEmail) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+
+      await job.deleteOne();
+
+      // Invalidate jobs cache after deleting a job
+      await invalidateJobsCache();
+
+      res.json({
+        message: "Job deleted successfully",
+        jobId: job._id,
+      });
     } else {
       return res.status(405).json({ error: "Method not allowed" });
     }

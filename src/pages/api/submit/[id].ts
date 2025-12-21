@@ -115,6 +115,28 @@ export default async function handler(
         message: "Submission updated successfully",
         submissionId: submission._id,
       });
+    } else if (req.method === "DELETE") {
+      // Delete a submission
+      const submission = await Submission.findById(id);
+
+      if (!submission) {
+        return res.status(404).json({ error: "Submission not found" });
+      }
+
+      // Check ownership
+      if (submission.userEmail.toLowerCase() !== userEmail) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+
+      await submission.deleteOne();
+
+      // Invalidate models cache after deleting a submission
+      await invalidateModelsCache();
+
+      res.json({
+        message: "Submission deleted successfully",
+        submissionId: submission._id,
+      });
     } else {
       return res.status(405).json({ error: "Method not allowed" });
     }

@@ -49,6 +49,8 @@ export default async function handler(
           .replace(/on\w+=/gi, "");
       };
 
+      // Create job with featured=false initially
+      // Featured will only be set to true after successful payment via webhook
       const job = new Job({
         userEmail: userEmail,
         jobTitle: sanitizeString(jobData.jobTitle),
@@ -67,7 +69,7 @@ export default async function handler(
         category: jobData.category
           ? sanitizeString(jobData.category)
           : undefined,
-        featured: jobData.featured,
+        featured: false, // Always start as false, set to true only after payment confirmation
         paymentStatus: "none",
         status: "approved", // Auto-approve jobs so they're displayed immediately
         approvedAt: new Date(),

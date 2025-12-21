@@ -50,6 +50,8 @@ export default async function handler(
         .replace(/on\w+=/gi, "");
     };
 
+    // Create submission with featured=false initially
+    // Featured will only be set to true after successful payment via webhook
     const submission = new Submission({
       userEmail: userEmail,
       name: sanitizeString(submissionData.name),
@@ -59,7 +61,7 @@ export default async function handler(
       parameters: sanitizeString(submissionData.parameters),
       ram: sanitizeString(submissionData.ram),
       diskSpace: sanitizeString(submissionData.diskSpace),
-      featured: submissionData.featured,
+      featured: false, // Always start as false, set to true only after payment confirmation
       paymentStatus: "none",
       status: "approved", // Auto-approve submissions so they're displayed immediately
       approvedAt: new Date(),

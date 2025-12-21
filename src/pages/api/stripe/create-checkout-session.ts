@@ -45,19 +45,12 @@ export default async function handler(
       return res.status(404).json({ error: "Submission not found" });
     }
 
-    // Allow checkout for approved submissions that are featured but haven't paid yet
-    // or for pending submissions
+    // Allow checkout for approved or pending submissions that don't have an active subscription
+    // Featured flag will be set to true by webhook after payment is confirmed
     if (submission.status !== "pending" && submission.status !== "approved") {
       return res
         .status(400)
         .json({ error: "Submission status is invalid for checkout" });
-    }
-
-    // Only allow checkout if submission is featured and doesn't have active payment
-    if (!submission.featured) {
-      return res
-        .status(400)
-        .json({ error: "Submission is not marked as featured" });
     }
 
     // Check if submission already has an active subscription

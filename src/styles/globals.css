@@ -1054,9 +1054,20 @@ footer a:hover {
   background: #0d1117;
   border: 1.5px solid #30363d;
   border-radius: 8px;
-  color: #e6edf3;
+  color: #e6edf3 !important;
   outline: none;
   transition: all 0.2s ease;
+}
+
+.form-group input[type="text"]:-webkit-autofill,
+.form-group input[type="url"]:-webkit-autofill,
+.form-group input[type="text"]:-webkit-autofill:hover,
+.form-group input[type="url"]:-webkit-autofill:hover,
+.form-group input[type="text"]:-webkit-autofill:focus,
+.form-group input[type="url"]:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e6edf3 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #0d1117 inset !important;
+  box-shadow: 0 0 0px 1000px #0d1117 inset !important;
 }
 
 .form-group input[type="text"]:focus,
@@ -1066,6 +1077,7 @@ footer a:hover {
   border-color: #58a6ff;
   box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
   background: #161b22;
+  color: #e6edf3 !important;
 }
 
 .form-group input[type="text"]::placeholder,

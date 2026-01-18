@@ -30,9 +30,35 @@ const SubmissionSchema = new Schema<ISubmissionDocument>({
   },
   link: {
     type: String,
-    required: true,
+    required: false, // Optional for backward compatibility
     trim: true,
     match: [/^https?:\/\/.+/, "Please enter a valid URL"],
+  },
+  links: {
+    type: [
+      {
+        label: {
+          type: String,
+          required: true,
+          trim: true,
+          maxlength: 50,
+        },
+        url: {
+          type: String,
+          required: true,
+          trim: true,
+          match: [/^https?:\/\/.+/, "Please enter a valid URL"],
+        },
+      },
+    ],
+    required: false,
+    validate: {
+      validator: function (links: Array<{ label: string; url: string }>) {
+        if (!links || links.length === 0) return true; // Empty is OK (backward compat)
+        return links.length >= 1 && links.length <= 5;
+      },
+      message: "Must have between 1 and 5 links",
+    },
   },
   creator: {
     type: String,

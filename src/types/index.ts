@@ -5,7 +5,8 @@ export interface ISubmission {
   userEmail: string;
   name: string;
   description: string;
-  link: string;
+  link?: string; // Deprecated: kept for backward compatibility
+  links?: Array<{ label: string; url: string }>;
   creator: string;
   parameters: string;
   ram: string;
@@ -30,7 +31,8 @@ export interface IModel {
   _id?: string;
   name: string;
   description: string;
-  link: string;
+  link?: string; // Deprecated: kept for backward compatibility
+  links?: Array<{ label: string; url: string }>;
   creator: string;
   parameters: string;
   ram: string;
@@ -42,7 +44,7 @@ export interface SubmitRequest {
   userEmail: string;
   name: string;
   description: string;
-  link: string;
+  links: Array<{ label: string; url: string }>;
   creator: string;
   parameters: string;
   ram: string;

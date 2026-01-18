@@ -26,7 +26,7 @@ export default function EditProject() {
     userEmail: "",
     name: "",
     description: "",
-    link: "",
+    links: [{ label: "", url: "" }],
     creator: "",
     parameters: "",
     ram: "",
@@ -81,11 +81,27 @@ export default function EditProject() {
         throw new Error("Failed to load project");
       }
       const project: Project = await response.json();
+
+      // Handle backward compatibility: convert old `link` to `links` array if needed
+      let links: Array<{ label: string; url: string }>;
+      if (
+        project.links &&
+        Array.isArray(project.links) &&
+        project.links.length > 0
+      ) {
+        links = project.links;
+      } else if ((project as any).link) {
+        // Old format: convert single link to links array
+        links = [{ label: "View Project", url: (project as any).link }];
+      } else {
+        links = [{ label: "", url: "" }];
+      }
+
       setFormData({
         userEmail: project.userEmail,
         name: project.name,
         description: project.description,
-        link: project.link,
+        links: links,
         creator: project.creator,
         parameters: project.parameters,
         ram: project.ram,
@@ -114,6 +130,41 @@ export default function EditProject() {
     // Clear message when user starts typing
     if (message) {
       setMessage(null);
+    }
+  };
+
+  const handleLinkChange = (
+    index: number,
+    field: "label" | "url",
+    value: string,
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      links: prev.links.map((link, i) =>
+        i === index ? { ...link, [field]: value } : link,
+      ),
+    }));
+    // Clear message when user starts typing
+    if (message) {
+      setMessage(null);
+    }
+  };
+
+  const addLink = () => {
+    if (formData.links.length < 5) {
+      setFormData((prev) => ({
+        ...prev,
+        links: [...prev.links, { label: "", url: "" }],
+      }));
+    }
+  };
+
+  const removeLink = (index: number) => {
+    if (formData.links.length > 1) {
+      setFormData((prev) => ({
+        ...prev,
+        links: prev.links.filter((_, i) => i !== index),
+      }));
     }
   };
 
@@ -252,18 +303,132 @@ export default function EditProject() {
               </div>
 
               <div className="form-group">
-                <label htmlFor="link">
-                  Link (URL) <span className="required">*</span>
+                <label>
+                  Links <span className="required">*</span>
+                  <small
+                    style={{
+                      display: "block",
+                      marginTop: "0.5rem",
+                      fontWeight: "normal",
+                      color: "#666",
+                    }}
+                  >
+                    Add 1-5 links to your project (e.g., GitHub, HuggingFace,
+                    Personal Website)
+                  </small>
                 </label>
-                <input
-                  type="url"
-                  id="link"
-                  name="link"
-                  value={formData.link}
-                  onChange={handleChange}
-                  required
-                  placeholder="https://huggingface.co/..."
-                />
+                {formData.links.map((link, index) => {
+                  const predefinedLabels = [
+                    "GitHub",
+                    "HuggingFace",
+                    "Personal Website",
+                    "Documentation",
+                    "Demo",
+                  ];
+                  const isCustomLabel =
+                    link.label && !predefinedLabels.includes(link.label);
+                  const selectValue = isCustomLabel
+                    ? "custom"
+                    : link.label || "";
+
+                  return (
+                    <div
+                      key={index}
+                      style={{
+                        display: "flex",
+                        gap: "0.5rem",
+                        marginBottom: "0.5rem",
+                        alignItems: "flex-start",
+                      }}
+                    >
+                      <select
+                        value={selectValue}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          if (value === "custom") {
+                            // Keep current custom label or set empty
+                            handleLinkChange(
+                              index,
+                              "label",
+                              isCustomLabel ? link.label : "",
+                            );
+                          } else if (value === "") {
+                            handleLinkChange(index, "label", "");
+                          } else {
+                            handleLinkChange(index, "label", value);
+                          }
+                        }}
+                        required
+                        style={{ flex: "0 0 180px" }}
+                      >
+                        <option value="">Select label...</option>
+                        <option value="GitHub">GitHub</option>
+                        <option value="HuggingFace">HuggingFace</option>
+                        <option value="Personal Website">
+                          Personal Website
+                        </option>
+                        <option value="Documentation">Documentation</option>
+                        <option value="Demo">Demo</option>
+                        <option value="custom">Custom...</option>
+                      </select>
+                      {selectValue === "custom" || selectValue === "" ? (
+                        <input
+                          type="text"
+                          placeholder="Custom label..."
+                          value={link.label}
+                          onChange={(e) =>
+                            handleLinkChange(index, "label", e.target.value)
+                          }
+                          required
+                          style={{ flex: "0 0 150px" }}
+                        />
+                      ) : null}
+                      <input
+                        type="url"
+                        placeholder="https://example.com/..."
+                        value={link.url}
+                        onChange={(e) =>
+                          handleLinkChange(index, "url", e.target.value)
+                        }
+                        required
+                        style={{ flex: "1" }}
+                      />
+                      {formData.links.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => removeLink(index)}
+                          style={{
+                            padding: "0.5rem 1rem",
+                            backgroundColor: "#dc3545",
+                            color: "white",
+                            border: "none",
+                            borderRadius: "4px",
+                            cursor: "pointer",
+                          }}
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+                {formData.links.length < 5 && (
+                  <button
+                    type="button"
+                    onClick={addLink}
+                    style={{
+                      marginTop: "0.5rem",
+                      padding: "0.5rem 1rem",
+                      backgroundColor: "#28a745",
+                      color: "white",
+                      border: "none",
+                      borderRadius: "4px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    + Add Link
+                  </button>
+                )}
               </div>
 
               <div className="form-group">

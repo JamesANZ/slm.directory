@@ -51,21 +51,50 @@ export const validateSubmission = (
     }
   }
 
-  // Link validation
-  if (!data.link || typeof data.link !== "string") {
-    errors.push("Valid URL is required");
+  // Links validation
+  if (!data.links || !Array.isArray(data.links)) {
+    errors.push("At least one link is required");
   } else {
-    const link = data.link.trim();
-    try {
-      const url = new URL(link);
-      if (!["http:", "https:"].includes(url.protocol)) {
-        errors.push("URL must use http or https protocol");
-      }
-      if (url.hostname.length === 0) {
-        errors.push("Valid URL is required");
-      }
-    } catch {
-      errors.push("Valid URL is required");
+    if (data.links.length === 0) {
+      errors.push("At least one link is required");
+    } else if (data.links.length > 5) {
+      errors.push("Maximum 5 links allowed");
+    } else {
+      data.links.forEach((linkItem: any, index: number) => {
+        // Label validation
+        if (!linkItem.label || typeof linkItem.label !== "string") {
+          errors.push(`Link ${index + 1}: Label is required`);
+        } else {
+          const label = sanitizeString(linkItem.label);
+          if (label.length === 0) {
+            errors.push(`Link ${index + 1}: Label cannot be empty`);
+          } else if (label.length > 50) {
+            errors.push(
+              `Link ${index + 1}: Label must be 50 characters or less`,
+            );
+          }
+        }
+
+        // URL validation
+        if (!linkItem.url || typeof linkItem.url !== "string") {
+          errors.push(`Link ${index + 1}: Valid URL is required`);
+        } else {
+          const url = linkItem.url.trim();
+          try {
+            const urlObj = new URL(url);
+            if (!["http:", "https:"].includes(urlObj.protocol)) {
+              errors.push(
+                `Link ${index + 1}: URL must use http or https protocol`,
+              );
+            }
+            if (urlObj.hostname.length === 0) {
+              errors.push(`Link ${index + 1}: Valid URL is required`);
+            }
+          } catch {
+            errors.push(`Link ${index + 1}: Valid URL is required`);
+          }
+        }
+      });
     }
   }
 

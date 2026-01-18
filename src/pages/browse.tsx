@@ -172,16 +172,32 @@ export default function Browse() {
                           display: "flex",
                           gap: "1rem",
                           alignItems: "center",
+                          flexWrap: "wrap",
                         }}
                       >
-                        <a
-                          href={model.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="model-link"
-                        >
-                          View on HuggingFace →
-                        </a>
+                        {model.links && model.links.length > 0
+                          ? model.links.map((linkItem, linkIndex) => (
+                              <a
+                                key={linkIndex}
+                                href={linkItem.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="model-link"
+                              >
+                                {linkItem.label} →
+                              </a>
+                            ))
+                          : // Fallback for backward compatibility (shouldn't happen after migration)
+                            model.link && (
+                              <a
+                                href={model.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="model-link"
+                              >
+                                View Project →
+                              </a>
+                            )}
                         {session?.user &&
                           model._id &&
                           userProjectIds.has(model._id) && (

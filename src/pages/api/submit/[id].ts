@@ -49,12 +49,27 @@ export default async function handler(
         return res.status(403).json({ error: "Access denied" });
       }
 
+      // Handle backward compatibility: convert old `link` to `links` array if needed
+      let links: Array<{ label: string; url: string }>;
+      if (
+        submission.links &&
+        Array.isArray(submission.links) &&
+        submission.links.length > 0
+      ) {
+        links = submission.links;
+      } else if (submission.link) {
+        // Old format: convert single link to links array
+        links = [{ label: "View Project", url: submission.link }];
+      } else {
+        links = [{ label: "", url: "" }];
+      }
+
       res.json({
         _id: submission._id.toString(),
         userEmail: submission.userEmail,
         name: submission.name,
         description: submission.description,
-        link: submission.link,
+        links: links,
         creator: submission.creator,
         parameters: submission.parameters,
         ram: submission.ram,
@@ -95,10 +110,20 @@ export default async function handler(
           .replace(/on\w+=/gi, "");
       };
 
+      // Sanitize links
+      const sanitizeLinks = (
+        links: Array<{ label: string; url: string }>,
+      ): Array<{ label: string; url: string }> => {
+        return links.map((link) => ({
+          label: sanitizeString(link.label),
+          url: link.url.trim(),
+        }));
+      };
+
       // Update submission fields
       submission.name = sanitizeString(submissionData.name);
       submission.description = sanitizeString(submissionData.description);
-      submission.link = submissionData.link.trim();
+      submission.links = sanitizeLinks(submissionData.links);
       submission.creator = sanitizeString(submissionData.creator);
       submission.parameters = sanitizeString(submissionData.parameters);
       submission.ram = sanitizeString(submissionData.ram);

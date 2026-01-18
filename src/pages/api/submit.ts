@@ -50,13 +50,23 @@ export default async function handler(
         .replace(/on\w+=/gi, "");
     };
 
+    // Sanitize links
+    const sanitizeLinks = (
+      links: Array<{ label: string; url: string }>,
+    ): Array<{ label: string; url: string }> => {
+      return links.map((link) => ({
+        label: sanitizeString(link.label),
+        url: link.url.trim(),
+      }));
+    };
+
     // Create submission with featured=false initially
     // Featured will only be set to true after successful payment via webhook
     const submission = new Submission({
       userEmail: userEmail,
       name: sanitizeString(submissionData.name),
       description: sanitizeString(submissionData.description),
-      link: submissionData.link.trim(),
+      links: sanitizeLinks(submissionData.links),
       creator: sanitizeString(submissionData.creator),
       parameters: sanitizeString(submissionData.parameters),
       ram: sanitizeString(submissionData.ram),

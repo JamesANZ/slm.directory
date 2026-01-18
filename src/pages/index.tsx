@@ -274,14 +274,30 @@ export default function Home() {
                         <strong>Disk Space:</strong> {model.diskSpace}
                       </span>
                     </div>
-                    <a
-                      href={model.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="model-link"
-                    >
-                      View on HuggingFace →
-                    </a>
+                    {model.links && model.links.length > 0
+                      ? model.links.map((linkItem, linkIndex) => (
+                          <a
+                            key={linkIndex}
+                            href={linkItem.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="model-link"
+                            style={{ marginRight: "1rem" }}
+                          >
+                            {linkItem.label} →
+                          </a>
+                        ))
+                      : // Fallback for backward compatibility (shouldn't happen after migration)
+                        model.link && (
+                          <a
+                            href={model.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="model-link"
+                          >
+                            View Project →
+                          </a>
+                        )}
                   </div>
                 ))
               )}

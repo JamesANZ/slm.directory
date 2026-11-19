@@ -1,20 +1,25 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../components/Header";
 import { IModel } from "../types";
+import {
+  initialNewsletter,
+  newsletterView,
+  transitionNewsletter,
+} from "../lib/state/newsletter";
 
 export default function Home() {
   const [allModels, setAllModels] = useState<IModel[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAdvantagesOpen, setIsAdvantagesOpen] = useState(false);
   const [email, setEmail] = useState("");
-  const [emailMessage, setEmailMessage] = useState("");
-  const [emailMessageType, setEmailMessageType] = useState<
-    "success" | "error" | ""
-  >("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showForm, setShowForm] = useState(true);
+  const [newsletter, dispatchNewsletter] = useReducer(
+    transitionNewsletter,
+    initialNewsletter,
+  );
+  const { showForm, isSubmitting, emailMessage, emailMessageType } =
+    newsletterView(newsletter);
 
   useEffect(() => {
     loadModels();
@@ -55,12 +60,14 @@ export default function Home() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(email)) {
-      setEmailMessage("Please enter a valid email address.");
-      setEmailMessageType("error");
+      dispatchNewsletter({
+        type: "invalid",
+        text: "Please enter a valid email address.",
+      });
       return;
     }
 
-    setIsSubmitting(true);
+    dispatchNewsletter({ type: "submit" });
 
     try {
       const formData = new FormData();
@@ -83,9 +90,10 @@ export default function Home() {
         }
 
         if (data.success !== false) {
-          setShowForm(false);
-          setEmailMessage("Thanks for subscribing!");
-          setEmailMessageType("success");
+          dispatchNewsletter({
+            type: "succeed",
+            text: "Thanks for subscribing!",
+          });
         } else {
           throw new Error(data.error || "Submission failed");
         }
@@ -98,15 +106,16 @@ export default function Home() {
         error.message.includes("NetworkError") ||
         error.name === "TypeError"
       ) {
-        setShowForm(false);
-        setEmailMessage("Thanks for subscribing!");
-        setEmailMessageType("success");
+        dispatchNewsletter({
+          type: "succeed",
+          text: "Thanks for subscribing!",
+        });
       } else {
-        setEmailMessage("✗ Something went wrong. Please try again later.");
-        setEmailMessageType("error");
+        dispatchNewsletter({
+          type: "fail",
+          text: "✗ Something went wrong. Please try again later.",
+        });
       }
-    } finally {
-      setIsSubmitting(false);
     }
   };
 

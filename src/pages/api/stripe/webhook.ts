@@ -5,6 +5,7 @@ import { Submission } from "@/src/lib/models/Submission";
 import { Job } from "@/src/lib/models/Job";
 import mongoose from "mongoose";
 import { invalidateModelsCache, invalidateJobsCache } from "@/src/lib/cache";
+import { applyBilling } from "@/src/lib/state/billing";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
   apiVersion: "2023-10-16",
@@ -77,8 +78,7 @@ export default async function handler(
           if (subscriptionId) {
             job.stripeSubscriptionId = subscriptionId;
           }
-          job.paymentStatus = "active";
-          job.featured = true;
+          applyBilling(job, { type: "checkoutCompleted" });
           await job.save();
           await invalidateJobsCache();
           console.log(`Updated job ${jobId} after checkout completion`);
@@ -104,8 +104,7 @@ export default async function handler(
           if (subscriptionId) {
             submission.stripeSubscriptionId = subscriptionId;
           }
-          submission.paymentStatus = "active";
-          submission.featured = true;
+          applyBilling(submission, { type: "checkoutCompleted" });
           await submission.save();
           await invalidateModelsCache();
           console.log(
@@ -123,8 +122,6 @@ export default async function handler(
       case "customer.subscription.created":
       case "customer.subscription.updated": {
         const subscription = event.data.object as Stripe.Subscription;
-        // Only active subscriptions should have featured = true
-        const isActive = subscription.status === "active";
 
         // Find job by subscription ID first
         const job = await Job.findOne({
@@ -132,8 +129,10 @@ export default async function handler(
         });
 
         if (job) {
-          job.paymentStatus = isActive ? "active" : "past_due";
-          job.featured = isActive; // Explicitly set to false for non-active statuses
+          applyBilling(job, {
+            type: "subscriptionUpdated",
+            stripeStatus: subscription.status,
+          });
           await job.save();
           await invalidateJobsCache();
           console.log(
@@ -146,8 +145,10 @@ export default async function handler(
           });
 
           if (submission) {
-            submission.paymentStatus = isActive ? "active" : "past_due";
-            submission.featured = isActive; // Explicitly set to false for non-active statuses
+            applyBilling(submission, {
+              type: "subscriptionUpdated",
+              stripeStatus: subscription.status,
+            });
             await submission.save();
             await invalidateModelsCache();
             console.log(
@@ -169,8 +170,7 @@ export default async function handler(
         });
 
         if (job) {
-          job.paymentStatus = "canceled";
-          job.featured = false;
+          applyBilling(job, { type: "subscriptionDeleted" });
           await job.save();
           await invalidateJobsCache();
           console.log(`Canceled subscription for job ${job._id}`);
@@ -180,8 +180,7 @@ export default async function handler(
           });
 
           if (submission) {
-            submission.paymentStatus = "canceled";
-            submission.featured = false;
+            applyBilling(submission, { type: "subscriptionDeleted" });
             await submission.save();
             await invalidateModelsCache();
             console.log(
@@ -209,8 +208,7 @@ export default async function handler(
           stripeSubscriptionId: subscriptionId,
         });
         if (job) {
-          job.paymentStatus = "past_due";
-          job.featured = false;
+          applyBilling(job, { type: "paymentFailed" });
           await job.save();
           await invalidateJobsCache();
           console.log(`Marked job ${job._id} as past_due`);
@@ -219,8 +217,7 @@ export default async function handler(
             stripeSubscriptionId: subscriptionId,
           });
           if (submission) {
-            submission.paymentStatus = "past_due";
-            submission.featured = false;
+            applyBilling(submission, { type: "paymentFailed" });
             await submission.save();
             await invalidateModelsCache();
             console.log(`Marked submission ${submission._id} as past_due`);
@@ -248,8 +245,7 @@ export default async function handler(
           stripeSubscriptionId: subscriptionId,
         });
         if (job) {
-          job.paymentStatus = "active";
-          job.featured = true;
+          applyBilling(job, { type: "paymentSucceeded" });
           await job.save();
           await invalidateJobsCache();
           console.log(`Marked job ${job._id} as active`);
@@ -258,8 +254,7 @@ export default async function handler(
             stripeSubscriptionId: subscriptionId,
           });
           if (submission) {
-            submission.paymentStatus = "active";
-            submission.featured = true;
+            applyBilling(submission, { type: "paymentSucceeded" });
             await submission.save();
             await invalidateModelsCache();
             console.log(`Marked submission ${submission._id} as active`);

@@ -2,6 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import { Submission } from "../models/Submission";
 import { IModel } from "../../types";
+import { isCatalogSyncedFeatured } from "../state/billing";
 
 export const syncModelsToJson = async (): Promise<void> => {
   try {
@@ -20,7 +21,7 @@ export const syncModelsToJson = async (): Promise<void> => {
       parameters: sub.parameters,
       ram: sub.ram,
       diskSpace: sub.diskSpace,
-      featured: sub.featured && sub.paymentStatus === "active",
+      featured: isCatalogSyncedFeatured(sub.featured, sub.paymentStatus),
     }));
 
     // Write to models.json in the public directory

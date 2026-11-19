@@ -5,6 +5,8 @@ import { validateSubmission } from "../../lib/utils/validation";
 import { requireAuth, getSession } from "../../lib/utils/auth";
 import { SubmitRequest } from "../../types";
 import { invalidateModelsCache } from "../../lib/cache";
+import { transitionBilling } from "../../lib/state/billing";
+import { createdApproved } from "../../lib/state/review";
 
 export default async function handler(
   req: NextApiRequest,
@@ -60,8 +62,12 @@ export default async function handler(
       }));
     };
 
-    // Create submission with featured=false initially
-    // Featured will only be set to true after successful payment via webhook
+    // Featured stays false until the Stripe webhook confirms payment.
+    const billing = transitionBilling(
+      { status: "none", featured: false },
+      { type: "initializeUnpaid" },
+    );
+    const review = createdApproved(new Date());
     const submission = new Submission({
       userEmail: userEmail,
       name: sanitizeString(submissionData.name),
@@ -71,10 +77,10 @@ export default async function handler(
       parameters: sanitizeString(submissionData.parameters),
       ram: sanitizeString(submissionData.ram),
       diskSpace: sanitizeString(submissionData.diskSpace),
-      featured: false, // Always start as false, set to true only after payment confirmation
-      paymentStatus: "none",
-      status: "approved", // Auto-approve submissions so they're displayed immediately
-      approvedAt: new Date(),
+      featured: billing.featured,
+      paymentStatus: billing.status,
+      status: review.status,
+      approvedAt: review.approvedAt,
     });
 
     await submission.save();

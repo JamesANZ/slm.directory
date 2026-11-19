@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { connectDatabase } from "../../../lib/database";
 import { Job } from "../../../lib/models/Job";
 import { requireAuth, getSession } from "../../../lib/utils/auth";
+import { isPubliclyFeatured } from "../../../lib/state/billing";
 
 export default async function handler(
   req: NextApiRequest,
@@ -49,9 +50,7 @@ export default async function handler(
       salaryRange: job.salaryRange,
       experienceLevel: job.experienceLevel,
       category: job.category,
-      featured:
-        job.featured &&
-        (job.paymentStatus === "active" || job.paymentStatus === "none"),
+      featured: isPubliclyFeatured(job.featured, job.paymentStatus),
       status: job.status,
       createdAt: job.createdAt,
     }));

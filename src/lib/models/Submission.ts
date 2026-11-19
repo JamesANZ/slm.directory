@@ -1,5 +1,7 @@
 import mongoose, { Schema, Document } from "mongoose";
 import { ISubmission } from "../../types";
+import { PAYMENT_STATUSES } from "../state/billing";
+import { REVIEW_STATUSES } from "../state/review";
 
 const COLLECTION_NAME = "models";
 
@@ -90,7 +92,7 @@ const SubmissionSchema = new Schema<ISubmissionDocument>({
   },
   paymentStatus: {
     type: String,
-    enum: ["none", "active", "past_due", "canceled"],
+    enum: [...PAYMENT_STATUSES],
     default: "none",
   },
   stripeSubscriptionId: {
@@ -99,7 +101,7 @@ const SubmissionSchema = new Schema<ISubmissionDocument>({
   },
   status: {
     type: String,
-    enum: ["pending", "approved", "rejected"],
+    enum: [...REVIEW_STATUSES],
     default: "pending",
   },
   createdAt: {

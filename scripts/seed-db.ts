@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 import { connectDatabase } from "../src/lib/database";
 import { Submission } from "../src/lib/models/Submission";
 import { IModel } from "../src/types";
+import { transitionBilling } from "../src/lib/state/billing";
+import { applyReview, createdApproved } from "../src/lib/state/review";
 
 // Load environment variables
 dotenv.config();
@@ -26,20 +28,27 @@ async function seedDatabase() {
       // Check if model already exists by name
       const existing = await Submission.findOne({ name: model.name });
 
+      const billing = transitionBilling(
+        { status: "none", featured: false },
+        { type: "seed", featured: model.featured },
+      );
+
       if (existing) {
-        // Update existing model to ensure it's approved and has correct data
+        // Update existing model to ensure it's approved and has correct data.
+        // markApproved does not invent an approvedAt when one was never stored.
         existing.description = model.description;
         existing.link = model.link;
         existing.creator = model.creator;
         existing.parameters = model.parameters;
         existing.ram = model.ram;
         existing.diskSpace = model.diskSpace;
-        existing.featured = model.featured;
-        existing.status = "approved";
-        existing.paymentStatus = model.featured ? "active" : "none";
+        existing.featured = billing.featured;
+        existing.paymentStatus = billing.status;
+        applyReview(existing, { type: "markApproved" });
         await existing.save();
         updated++;
       } else {
+        const review = createdApproved(new Date());
         // Create new submission
         const submission = new Submission({
           userEmail: SEED_EMAIL,
@@ -50,10 +59,10 @@ async function seedDatabase() {
           parameters: model.parameters,
           ram: model.ram,
           diskSpace: model.diskSpace,
-          featured: model.featured,
-          status: "approved",
-          paymentStatus: model.featured ? "active" : "none",
-          approvedAt: new Date(),
+          featured: billing.featured,
+          paymentStatus: billing.status,
+          status: review.status,
+          approvedAt: review.approvedAt,
         });
 
         await submission.save();

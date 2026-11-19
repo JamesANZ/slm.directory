@@ -1,4 +1,6 @@
 import { Types } from "mongoose";
+import type { PaymentStatus } from "../lib/state/billing";
+import type { ReviewStatus } from "../lib/state/review";
 
 export interface ISubmission {
   _id?: Types.ObjectId;
@@ -12,9 +14,9 @@ export interface ISubmission {
   ram: string;
   diskSpace: string;
   featured: boolean;
-  paymentStatus: "none" | "active" | "past_due" | "canceled";
+  paymentStatus: PaymentStatus;
   stripeSubscriptionId?: string;
-  status: "pending" | "approved" | "rejected";
+  status: ReviewStatus;
   createdAt: Date;
   approvedAt?: Date;
   rejectedAt?: Date;
@@ -66,9 +68,9 @@ export interface IJob {
   experienceLevel?: "Entry" | "Mid" | "Senior" | "Executive";
   category?: string;
   featured: boolean;
-  paymentStatus: "none" | "active" | "past_due" | "canceled";
+  paymentStatus: PaymentStatus;
   stripeSubscriptionId?: string;
-  status: "pending" | "approved" | "rejected";
+  status: ReviewStatus;
   createdAt: Date;
   approvedAt?: Date;
   rejectedAt?: Date;

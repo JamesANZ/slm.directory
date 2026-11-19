@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useEffect, useReducer } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../components/Header";
+import { transitionListingsLoad } from "../lib/state/listings-load";
+import { ReviewStatus, isReviewStatus } from "../lib/state/review";
 
 interface Job {
   _id: string;
@@ -11,7 +13,7 @@ interface Job {
   companyName: string;
   location: string;
   jobType: string;
-  status: string;
+  status: ReviewStatus;
   featured: boolean;
   createdAt: string;
 }
@@ -20,7 +22,7 @@ interface Project {
   _id: string;
   name: string;
   creator: string;
-  status: string;
+  status: ReviewStatus;
   featured: boolean;
   createdAt: string;
 }
@@ -28,9 +30,12 @@ interface Project {
 export default function MyListings() {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const [jobs, setJobs] = useState<Job[]>([]);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [listings, dispatchListings] = useReducer(
+    transitionListingsLoad<Job, Project>,
+    { status: "loading", jobs: [], projects: [] },
+  );
+  const { jobs, projects } = listings;
+  const isLoading = listings.status === "loading";
 
   // Redirect to sign in if not authenticated
   useEffect(() => {
@@ -47,26 +52,40 @@ export default function MyListings() {
   }, [status]);
 
   const loadListings = async () => {
+    dispatchListings({ type: "start" });
+    let jobsData: Job[] | null = null;
+    let projectsData: Project[] | null = null;
     try {
-      setIsLoading(true);
       const [jobsResponse, projectsResponse] = await Promise.all([
         fetch("/api/jobs/my"),
         fetch("/api/submit/my"),
       ]);
 
       if (jobsResponse.ok) {
-        const jobsData = await jobsResponse.json();
-        setJobs(jobsData);
+        jobsData = await jobsResponse.json();
       }
 
       if (projectsResponse.ok) {
-        const projectsData = await projectsResponse.json();
-        setProjects(projectsData);
+        projectsData = await projectsResponse.json();
       }
+
+      dispatchListings({
+        type: "loaded",
+        jobs: jobsData,
+        projects: projectsData,
+      });
     } catch (error) {
       console.error("Error loading listings:", error);
-    } finally {
-      setIsLoading(false);
+      // A parse failure after one list was read still keeps that list.
+      if (jobsData || projectsData) {
+        dispatchListings({
+          type: "loaded",
+          jobs: jobsData,
+          projects: projectsData,
+        });
+      } else {
+        dispatchListings({ type: "fail" });
+      }
     }
   };
 
@@ -137,12 +156,12 @@ export default function MyListings() {
   };
 
   const getStatusBadge = (status: string) => {
-    const statusColors: Record<string, string> = {
+    const statusColors: Record<ReviewStatus, string> = {
       approved: "#28a745",
       pending: "#ffc107",
       rejected: "#dc3545",
     };
-    const color = statusColors[status] || "#6c757d";
+    const color = isReviewStatus(status) ? statusColors[status] : "#6c757d";
     return (
       <span
         style={{

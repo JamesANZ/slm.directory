@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { connectDatabase } from "../../lib/database";
 import { Submission } from "../../lib/models/Submission";
 import { get, set, CACHE_KEYS } from "../../lib/cache";
+import { isPubliclyFeatured } from "../../lib/state/billing";
 
 export default async function handler(
   req: NextApiRequest,
@@ -51,9 +52,7 @@ export default async function handler(
         parameters: sub.parameters,
         ram: sub.ram,
         diskSpace: sub.diskSpace,
-        featured:
-          sub.featured &&
-          (sub.paymentStatus === "active" || sub.paymentStatus === "none"),
+        featured: isPubliclyFeatured(sub.featured, sub.paymentStatus),
       };
     });
 

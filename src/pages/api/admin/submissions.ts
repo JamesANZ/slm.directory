@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { connectDatabase } from "../../../lib/database";
 import { Submission } from "../../../lib/models/Submission";
 import { adminAuth } from "../../../lib/middleware/auth";
+import { isReviewStatus } from "../../../lib/state/review";
 
 export default async function handler(
   req: NextApiRequest,
@@ -19,10 +20,7 @@ export default async function handler(
       const { status } = req.query;
 
       // Validate status if provided
-      if (
-        status &&
-        !["pending", "approved", "rejected"].includes(status as string)
-      ) {
+      if (status && !isReviewStatus(status)) {
         return res.status(400).json({
           error: "Invalid status. Must be pending, approved, or rejected",
         });

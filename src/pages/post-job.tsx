@@ -1,19 +1,24 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../components/Header";
 import { PostJobRequest } from "../types";
+import {
+  formActionView,
+  initialFormAction,
+  transitionFormAction,
+} from "../lib/state/form-action";
 
 export default function PostJob() {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [message, setMessage] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
+  const [formState, dispatchForm] = useReducer(
+    transitionFormAction,
+    initialFormAction,
+  );
+  const { isSubmitting, message } = formActionView(formState);
 
   const [formData, setFormData] = useState<PostJobRequest>({
     userEmail: "",
@@ -51,13 +56,15 @@ export default function PostJob() {
   useEffect(() => {
     const { success, canceled, session_id } = router.query;
     if (success === "true" && session_id) {
-      setMessage({
-        type: "success",
+      dispatchForm({
+        type: "notify",
+        outcome: "success",
         text: "Payment successful! Your job is now featured.",
       });
     } else if (canceled === "true") {
-      setMessage({
-        type: "error",
+      dispatchForm({
+        type: "notify",
+        outcome: "error",
         text: "Payment was canceled. Your job has been posted but is not featured.",
       });
     }
@@ -74,16 +81,12 @@ export default function PostJob() {
       [name]:
         type === "checkbox" ? (e.target as HTMLInputElement).checked : value,
     }));
-    // Clear message when user starts typing
-    if (message) {
-      setMessage(null);
-    }
+    dispatchForm({ type: "dismiss" });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setMessage(null);
+    dispatchForm({ type: "submit" });
 
     try {
       const response = await fetch("/api/jobs", {
@@ -106,9 +109,9 @@ export default function PostJob() {
         );
       }
 
-      // Success
-      setMessage({
-        type: "success",
+      dispatchForm({
+        type: "announce",
+        outcome: "success",
         text: formData.featured
           ? "Job posted! You'll be redirected to complete payment for featured listing."
           : "Job posted successfully! It will be displayed on the careers page shortly.",
@@ -144,8 +147,9 @@ export default function PostJob() {
             return;
           }
         } catch (error: any) {
-          setMessage({
-            type: "error",
+          dispatchForm({
+            type: "announce",
+            outcome: "error",
             text:
               error.message ||
               "Failed to redirect to payment. Your job has been posted but is not featured.",
@@ -169,12 +173,13 @@ export default function PostJob() {
         });
       }
     } catch (error: any) {
-      setMessage({
-        type: "error",
+      dispatchForm({
+        type: "announce",
+        outcome: "error",
         text: error.message || "Failed to post job. Please try again.",
       });
     } finally {
-      setIsSubmitting(false);
+      dispatchForm({ type: "finish" });
     }
   };
 

@@ -5,6 +5,8 @@ import { validateJob } from "../../lib/utils/job-validation";
 import { requireAuth, getSession } from "../../lib/utils/auth";
 import { PostJobRequest } from "../../types";
 import { get, set, invalidateJobsCache, CACHE_KEYS } from "../../lib/cache";
+import { isPubliclyFeatured, transitionBilling } from "../../lib/state/billing";
+import { createdApproved } from "../../lib/state/review";
 
 export default async function handler(
   req: NextApiRequest,
@@ -49,8 +51,12 @@ export default async function handler(
           .replace(/on\w+=/gi, "");
       };
 
-      // Create job with featured=false initially
-      // Featured will only be set to true after successful payment via webhook
+      // Featured stays false until the Stripe webhook confirms payment.
+      const billing = transitionBilling(
+        { status: "none", featured: false },
+        { type: "initializeUnpaid" },
+      );
+      const review = createdApproved(new Date());
       const job = new Job({
         userEmail: userEmail,
         jobTitle: sanitizeString(jobData.jobTitle),
@@ -69,10 +75,10 @@ export default async function handler(
         category: jobData.category
           ? sanitizeString(jobData.category)
           : undefined,
-        featured: false, // Always start as false, set to true only after payment confirmation
-        paymentStatus: "none",
-        status: "approved", // Auto-approve jobs so they're displayed immediately
-        approvedAt: new Date(),
+        featured: billing.featured,
+        paymentStatus: billing.status,
+        status: review.status,
+        approvedAt: review.approvedAt,
       });
 
       await job.save();
@@ -122,9 +128,7 @@ export default async function handler(
         salaryRange: job.salaryRange,
         experienceLevel: job.experienceLevel,
         category: job.category,
-        featured:
-          job.featured &&
-          (job.paymentStatus === "active" || job.paymentStatus === "none"),
+        featured: isPubliclyFeatured(job.featured, job.paymentStatus),
         createdAt: job.createdAt,
       }));
 

@@ -1,7 +1,10 @@
 import { signIn } from "next-auth/react";
 import Head from "next/head";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useReducer } from "react";
+import { transitionProvidersLoad } from "../../lib/state/providers-load";
+
+type AuthProvider = { id: string };
 
 // Provider icons as SVG components
 const GitHubIcon = () => (
@@ -59,14 +62,24 @@ const getProviderIcon = (name: string) => {
 };
 
 export default function SignIn() {
-  const [providers, setProviders] = useState<any>(null);
+  const [providersState, dispatchProviders] = useReducer(
+    transitionProvidersLoad<Record<string, AuthProvider>>,
+    { status: "loading" },
+  );
+  const providers =
+    providersState.status === "ready" ? providersState.providers : null;
 
   useEffect(() => {
     // Fetch providers on client side
     fetch("/api/auth/providers")
       .then((res) => res.json())
-      .then((data) => setProviders(data))
-      .catch((err) => console.error("Error fetching providers:", err));
+      .then((data) =>
+        dispatchProviders({ type: "loaded", providers: data }),
+      )
+      .catch((err) => {
+        console.error("Error fetching providers:", err);
+        dispatchProviders({ type: "failed" });
+      });
   }, []);
 
   const providerOrder = ["GitHub", "Google", "Facebook", "Reddit"];

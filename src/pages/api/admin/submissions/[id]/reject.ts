@@ -4,6 +4,7 @@ import { Submission } from "../../../../../lib/models/Submission";
 import { adminAuth } from "../../../../../lib/middleware/auth";
 import mongoose from "mongoose";
 import { invalidateModelsCache } from "../../../../../lib/cache";
+import { applyReview } from "../../../../../lib/state/review";
 
 export default async function handler(
   req: NextApiRequest,
@@ -34,21 +35,17 @@ export default async function handler(
         return res.status(404).json({ error: "Submission not found" });
       }
 
-      if (submission.status === "rejected") {
-        return res
-          .status(400)
-          .json({ error: "Submission is already rejected" });
+      const review = applyReview(submission, {
+        type: "reject",
+        at: new Date(),
+      });
+      if (!review.ok) {
+        return res.status(400).json({ error: review.error });
       }
 
-      // Check if submission was previously approved (needs cache invalidation)
-      const wasApproved = submission.status === "approved";
-
-      submission.status = "rejected";
-      submission.rejectedAt = new Date();
       await submission.save();
 
-      // Invalidate models cache if submission was previously approved
-      if (wasApproved) {
+      if (review.invalidateCache) {
         await invalidateModelsCache();
       }
 

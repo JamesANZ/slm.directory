@@ -1,19 +1,24 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../components/Header";
 import { SubmitRequest } from "../types";
+import {
+  formActionView,
+  initialFormAction,
+  transitionFormAction,
+} from "../lib/state/form-action";
 
 export default function Submit() {
   const { data: session, status } = useSession();
   const router = useRouter();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [message, setMessage] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
+  const [formState, dispatchForm] = useReducer(
+    transitionFormAction,
+    initialFormAction,
+  );
+  const { isSubmitting, message } = formActionView(formState);
 
   const [formData, setFormData] = useState<SubmitRequest>({
     userEmail: "",
@@ -48,13 +53,15 @@ export default function Submit() {
   useEffect(() => {
     const { success, canceled, session_id } = router.query;
     if (success === "true" && session_id) {
-      setMessage({
-        type: "success",
+      dispatchForm({
+        type: "notify",
+        outcome: "success",
         text: "Payment successful! Your project is now featured.",
       });
     } else if (canceled === "true") {
-      setMessage({
-        type: "error",
+      dispatchForm({
+        type: "notify",
+        outcome: "error",
         text: "Payment was canceled. Your submission has been received but is not featured.",
       });
     }
@@ -69,10 +76,7 @@ export default function Submit() {
       [name]:
         type === "checkbox" ? (e.target as HTMLInputElement).checked : value,
     }));
-    // Clear message when user starts typing
-    if (message) {
-      setMessage(null);
-    }
+    dispatchForm({ type: "dismiss" });
   };
 
   const handleLinkChange = (
@@ -86,10 +90,7 @@ export default function Submit() {
         i === index ? { ...link, [field]: value } : link,
       ),
     }));
-    // Clear message when user starts typing
-    if (message) {
-      setMessage(null);
-    }
+    dispatchForm({ type: "dismiss" });
   };
 
   const addLink = () => {
@@ -112,8 +113,7 @@ export default function Submit() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setMessage(null);
+    dispatchForm({ type: "submit" });
 
     try {
       const response = await fetch("/api/submit", {
@@ -136,9 +136,9 @@ export default function Submit() {
         );
       }
 
-      // Success
-      setMessage({
-        type: "success",
+      dispatchForm({
+        type: "announce",
+        outcome: "success",
         text: formData.featured
           ? "Submission received! You'll be redirected to complete payment for featured listing."
           : "Submission received successfully! Your project will be reviewed and displayed soon.",
@@ -187,8 +187,9 @@ export default function Submit() {
             return;
           }
         } catch (error: any) {
-          setMessage({
-            type: "error",
+          dispatchForm({
+            type: "announce",
+            outcome: "error",
             text:
               error.message ||
               "Failed to redirect to payment. Your submission has been received but is not featured.",
@@ -196,12 +197,13 @@ export default function Submit() {
         }
       }
     } catch (error: any) {
-      setMessage({
-        type: "error",
+      dispatchForm({
+        type: "announce",
+        outcome: "error",
         text: error.message || "Failed to submit. Please try again.",
       });
     } finally {
-      setIsSubmitting(false);
+      dispatchForm({ type: "finish" });
     }
   };
 

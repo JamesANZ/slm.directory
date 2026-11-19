@@ -1,10 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../../components/Header";
 import { SubmitRequest } from "../../types";
+import {
+  editScreenView,
+  initialEditScreen,
+  transitionEditScreen,
+} from "../../lib/state/edit-screen";
 
 interface Project extends SubmitRequest {
   _id: string;
@@ -15,12 +20,11 @@ export default function EditProject() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { id } = router.query;
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [message, setMessage] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
+  const [screen, dispatchScreen] = useReducer(
+    transitionEditScreen,
+    initialEditScreen,
+  );
+  const { isLoading, isSubmitting, message } = editScreenView(screen);
 
   const [formData, setFormData] = useState<SubmitRequest>({
     userEmail: "",
@@ -59,20 +63,17 @@ export default function EditProject() {
   }, [status, id]);
 
   const loadProject = async (projectId: string) => {
+    dispatchScreen({ type: "loadStart" });
     try {
-      setIsLoading(true);
       const response = await fetch(`/api/submit/${projectId}`);
       if (!response.ok) {
         if (response.status === 404) {
-          setMessage({
-            type: "error",
-            text: "Project not found",
-          });
+          dispatchScreen({ type: "loadFailure", text: "Project not found" });
           setTimeout(() => router.push("/browse"), 2000);
           return;
         } else if (response.status === 403) {
-          setMessage({
-            type: "error",
+          dispatchScreen({
+            type: "loadFailure",
             text: "You don't have permission to edit this project",
           });
           setTimeout(() => router.push("/browse"), 2000);
@@ -108,13 +109,12 @@ export default function EditProject() {
         diskSpace: project.diskSpace,
         featured: project.featured,
       });
+      dispatchScreen({ type: "loadSuccess" });
     } catch (error: any) {
-      setMessage({
-        type: "error",
+      dispatchScreen({
+        type: "loadFailure",
         text: error.message || "Failed to load project. Please try again.",
       });
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -127,10 +127,7 @@ export default function EditProject() {
       [name]:
         type === "checkbox" ? (e.target as HTMLInputElement).checked : value,
     }));
-    // Clear message when user starts typing
-    if (message) {
-      setMessage(null);
-    }
+    dispatchScreen({ type: "form", event: { type: "dismiss" } });
   };
 
   const handleLinkChange = (
@@ -144,10 +141,7 @@ export default function EditProject() {
         i === index ? { ...link, [field]: value } : link,
       ),
     }));
-    // Clear message when user starts typing
-    if (message) {
-      setMessage(null);
-    }
+    dispatchScreen({ type: "form", event: { type: "dismiss" } });
   };
 
   const addLink = () => {
@@ -172,8 +166,7 @@ export default function EditProject() {
     e.preventDefault();
     if (!id || typeof id !== "string") return;
 
-    setIsSubmitting(true);
-    setMessage(null);
+    dispatchScreen({ type: "form", event: { type: "submit" } });
 
     try {
       const response = await fetch(`/api/submit/${id}`, {
@@ -196,22 +189,29 @@ export default function EditProject() {
         );
       }
 
-      // Success
-      setMessage({
-        type: "success",
-        text: "Project updated successfully! Redirecting...",
+      dispatchScreen({
+        type: "form",
+        event: {
+          type: "announce",
+          outcome: "success",
+          text: "Project updated successfully! Redirecting...",
+        },
       });
 
       setTimeout(() => {
         router.push("/browse");
       }, 1500);
     } catch (error: any) {
-      setMessage({
-        type: "error",
-        text: error.message || "Failed to update project. Please try again.",
+      dispatchScreen({
+        type: "form",
+        event: {
+          type: "announce",
+          outcome: "error",
+          text: error.message || "Failed to update project. Please try again.",
+        },
       });
     } finally {
-      setIsSubmitting(false);
+      dispatchScreen({ type: "form", event: { type: "finish" } });
     }
   };
 

@@ -1,10 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useReducer } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import Head from "next/head";
 import Link from "next/link";
 import Header from "../../components/Header";
 import { PostJobRequest } from "../../types";
+import {
+  editScreenView,
+  initialEditScreen,
+  transitionEditScreen,
+} from "../../lib/state/edit-screen";
 
 interface Job extends PostJobRequest {
   _id: string;
@@ -15,12 +20,11 @@ export default function EditJob() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { id } = router.query;
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [message, setMessage] = useState<{
-    type: "success" | "error";
-    text: string;
-  } | null>(null);
+  const [screen, dispatchScreen] = useReducer(
+    transitionEditScreen,
+    initialEditScreen,
+  );
+  const { isLoading, isSubmitting, message } = editScreenView(screen);
 
   const [formData, setFormData] = useState<PostJobRequest>({
     userEmail: "",
@@ -62,20 +66,17 @@ export default function EditJob() {
   }, [status, id]);
 
   const loadJob = async (jobId: string) => {
+    dispatchScreen({ type: "loadStart" });
     try {
-      setIsLoading(true);
       const response = await fetch(`/api/jobs/${jobId}`);
       if (!response.ok) {
         if (response.status === 404) {
-          setMessage({
-            type: "error",
-            text: "Job not found",
-          });
+          dispatchScreen({ type: "loadFailure", text: "Job not found" });
           setTimeout(() => router.push("/careers"), 2000);
           return;
         } else if (response.status === 403) {
-          setMessage({
-            type: "error",
+          dispatchScreen({
+            type: "loadFailure",
             text: "You don't have permission to edit this job",
           });
           setTimeout(() => router.push("/careers"), 2000);
@@ -98,13 +99,12 @@ export default function EditJob() {
         category: job.category || "",
         featured: job.featured,
       });
+      dispatchScreen({ type: "loadSuccess" });
     } catch (error: any) {
-      setMessage({
-        type: "error",
+      dispatchScreen({
+        type: "loadFailure",
         text: error.message || "Failed to load job. Please try again.",
       });
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -119,18 +119,14 @@ export default function EditJob() {
       [name]:
         type === "checkbox" ? (e.target as HTMLInputElement).checked : value,
     }));
-    // Clear message when user starts typing
-    if (message) {
-      setMessage(null);
-    }
+    dispatchScreen({ type: "form", event: { type: "dismiss" } });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!id || typeof id !== "string") return;
 
-    setIsSubmitting(true);
-    setMessage(null);
+    dispatchScreen({ type: "form", event: { type: "submit" } });
 
     try {
       const response = await fetch(`/api/jobs/${id}`, {
@@ -153,22 +149,29 @@ export default function EditJob() {
         );
       }
 
-      // Success
-      setMessage({
-        type: "success",
-        text: "Job updated successfully! Redirecting...",
+      dispatchScreen({
+        type: "form",
+        event: {
+          type: "announce",
+          outcome: "success",
+          text: "Job updated successfully! Redirecting...",
+        },
       });
 
       setTimeout(() => {
         router.push("/careers");
       }, 1500);
     } catch (error: any) {
-      setMessage({
-        type: "error",
-        text: error.message || "Failed to update job. Please try again.",
+      dispatchScreen({
+        type: "form",
+        event: {
+          type: "announce",
+          outcome: "error",
+          text: error.message || "Failed to update job. Please try again.",
+        },
       });
     } finally {
-      setIsSubmitting(false);
+      dispatchScreen({ type: "form", event: { type: "finish" } });
     }
   };
 
